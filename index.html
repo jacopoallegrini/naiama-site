@@ -9,20 +9,21 @@
 <meta property="og:description" content="La MGA agentica per i rischi commercial in Italia, costruita per i broker.">
 <meta name="theme-color" content="#141418">
 <link rel="icon" href="assets/naiama-icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/GEVORA.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Official Brand Font (ready for GEVORA Custom file in assets/fonts/) */
+/* Official Brand Font: GEVORA */
 @font-face{
   font-family:'GEVORA Custom';
-  src:local('GEVORA Custom'),
-      url('assets/fonts/GevoraCustom.woff2') format('woff2'),
-      url('assets/fonts/GevoraCustom.woff') format('woff'),
-      url('assets/fonts/GevoraCustom.ttf') format('truetype');
-  font-weight:500;
+  src:url('assets/fonts/GEVORA.woff2') format('woff2'),
+      url('assets/fonts/GEVORA.woff') format('woff'),
+      url('assets/fonts/GEVORA.ttf') format('truetype');
+  font-weight:100 900;
   font-style:normal;
   font-display:swap;
+  text-rendering:optimizeLegibility;
 }
 
 :root{
