@@ -121,23 +121,24 @@ h1 .ln>span{display:block}
   position:relative;border-radius:32px;
   background:radial-gradient(280px circle at var(--mx) var(--my),rgba(214,40,72,.14),transparent 70%),linear-gradient(155deg,rgba(248,248,250,.05),rgba(248,248,250,.015));
   border:1px solid rgba(248,248,250,.11);
-  padding:48px 36px 32px;
+  padding:44px 32px 28px;
   box-shadow:0 40px 80px -36px rgba(0,0,0,.7);
   backdrop-filter:blur(10px);
   text-align:center;
   transition:transform .35s var(--ease),border-color .35s;
 }
 .emblem-card:hover{border-color:rgba(214,40,72,.35)}
-.lockup-vertical{display:flex;flex-direction:column;align-items:center;gap:26px}
-.lockup-vertical svg{width:128px;height:128px}
+.lockup-vertical{display:flex;flex-direction:column;align-items:center;gap:22px}
+.lockup-vertical svg{width:172px;height:172px}
 .chiusa-top{transform-box:fill-box;transform-origin:center;animation:chiusa-top 4.8s cubic-bezier(.45,0,.55,1) infinite}
 .chiusa-bot{transform-box:fill-box;transform-origin:center;animation:chiusa-bot 4.8s cubic-bezier(.45,0,.55,1) infinite}
 @keyframes chiusa-top{0%,100%{transform:translateY(0) scaleX(1)}50%{transform:translateY(4px) scaleX(.95)}}
 @keyframes chiusa-bot{0%,100%{transform:translateY(0) scaleX(1)}50%{transform:translateY(-4px) scaleX(1.04)}}
-.lockup-vertical .v-wordmark{font-family:var(--brand-font-wordmark);font-weight:var(--brand-weight-wordmark);letter-spacing:var(--brand-tracking-wordmark);text-transform:uppercase;font-size:28px;color:var(--brand-light);line-height:1}
-.lockup-vertical .v-subtitle{margin-top:8px;font-family:var(--brand-font-subtitle);font-weight:var(--brand-weight-subtitle);letter-spacing:var(--brand-tracking-subtitle);text-transform:uppercase;font-size:11.5px;color:rgba(248,248,250,.80);line-height:1}
-.emblem-meta{margin-top:34px;padding-top:18px;border-top:1px solid rgba(248,248,250,.1);display:flex;justify-content:space-between;align-items:center;font-family:"IBM Plex Mono",monospace;font-size:12px;color:rgba(248,248,250,.62)}
-.emblem-meta strong{color:var(--brand-light);font-weight:600}
+.lockup-vertical .v-wordmark{font-family:var(--brand-font-wordmark);font-weight:var(--brand-weight-wordmark);letter-spacing:var(--brand-tracking-wordmark);text-transform:uppercase;font-size:34px;color:var(--brand-light);line-height:1}
+.lockup-vertical .v-subtitle{margin-top:8px;font-family:var(--brand-font-subtitle);font-weight:var(--brand-weight-subtitle);letter-spacing:var(--brand-tracking-subtitle);text-transform:uppercase;font-size:12.5px;color:rgba(248,248,250,.82);line-height:1}
+.emblem-meta{margin-top:30px;padding-top:20px;border-top:1px solid rgba(248,248,250,.12);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:rgba(248,248,250,.88)}
+.emblem-meta .prop-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(248,248,250,.05);border:1px solid rgba(248,248,250,.14);font-weight:500;letter-spacing:.02em;white-space:nowrap}
+.emblem-meta .prop-pill::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--brand-primary);flex-shrink:0}
 
 /* ---------- sections ---------- */
 section{padding:116px 0}
@@ -465,8 +466,10 @@ dialog.modal::backdrop{background:rgba(20,20,24,.64);backdrop-filter:blur(6px)}
           </div>
         </div>
         <div class="emblem-meta">
-          <span data-i18n="em_l">Commercial Lines · Italia</span>
-          <strong data-i18n="em_r">6 Linee · SLA Certo</strong>
+          <span class="prop-pill" data-i18n="em_1">Multi-Risk</span>
+          <span class="prop-pill" data-i18n="em_2">Agentico</span>
+          <span class="prop-pill" data-i18n="em_3">Flessibile</span>
+          <span class="prop-pill" data-i18n="em_4">SLA Certo</span>
         </div>
       </div>
     </div>
@@ -872,7 +875,7 @@ const EN = {
   lede:"NAIAMA Assicurazioni is a broker-first MGA for commercial risks in Italy. Our AI agents read, analyse and price. Our underwriters decide. You close faster.",
   cta1:'Become a broker partner <span class="arr" aria-hidden="true">→</span>', cta2:"See how it works",
   status:"Being built in Milan. Live from 2027.",
-  em_l:"Commercial Lines · Italy", em_r:"6 Lines · Certain SLA",
+  em_1:"Multi-Risk", em_2:"Agentic", em_3:"Flexible", em_4:"Certain SLA",
   k1:"For brokers", b_h2:"Built for brokers.",
   b_intro:"Re-keying the same data three times, quotes that land whenever, nobody to call. We know the drill. NAIAMA exists to get rid of it.",
   sw1:"Today", sw2:"With NAIAMA",
