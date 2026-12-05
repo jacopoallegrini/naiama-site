@@ -1,13 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#232326"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="27" fill="#FFFFFF"/>
   <defs>
-    <linearGradient id="ng" x1="32" y1="12" x2="32" y2="52" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#EB365C"/>
-      <stop offset="1" stop-color="#FFFFFF"/>
+    <linearGradient id="im-icon" gradientUnits="userSpaceOnUse" x1="60" y1="14" x2="60" y2="106">
+      <stop offset="0%" stop-color="#D62848"/>
+      <stop offset="8%" stop-color="#D62848"/>
+      <stop offset="100%" stop-color="#141418"/>
     </linearGradient>
   </defs>
-  <line x1="17" y1="15" x2="17" y2="49" stroke="url(#ng)" stroke-width="3.6" stroke-linecap="round"/>
-  <line x1="47" y1="15" x2="47" y2="49" stroke="url(#ng)" stroke-width="3.6" stroke-linecap="round"/>
-  <polyline points="23,19 32,29 41,19" stroke="url(#ng)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <polyline points="23,31 32,41 41,31" stroke="url(#ng)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(60 60) scale(0.74) translate(-60 -60)">
+    <path d="M 13 14.5 L 13 105.5" fill="none" stroke="url(#im-icon)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 107 14.5 L 107 105.5" fill="none" stroke="url(#im-icon)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 34 18.5 L 60 50.5 L 86 18.5" fill="none" stroke="url(#im-icon)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 34 69.5 L 60 101.5 L 86 69.5" fill="none" stroke="url(#im-icon)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 </svg>

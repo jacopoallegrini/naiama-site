@@ -3,28 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Naiama Assicurazioni | L'assicurazione d'impresa, alla velocità del software</title>
-<meta name="description" content="Naiama Assicurazioni è la MGA agentica per i rischi commercial in Italia, costruita per i broker: Property e Catastrofali, Cyber, RC Generale, D&O, Marine e Parametriche.">
-<meta property="og:title" content="Naiama Assicurazioni">
+<title>NAIAMA Assicurazioni | L'assicurazione d'impresa, alla velocità del software</title>
+<meta name="description" content="NAIAMA Assicurazioni è la MGA agentica per i rischi commercial in Italia, costruita per i broker: Property e Catastrofali, Cyber, RC Generale, D&O, Marine e Parametriche.">
+<meta property="og:title" content="NAIAMA Assicurazioni">
 <meta property="og:description" content="La MGA agentica per i rischi commercial in Italia, costruita per i broker.">
-<meta name="theme-color" content="#232326">
+<meta name="theme-color" content="#141418">
 <link rel="icon" href="assets/naiama-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* Official Brand Font (ready for GEVORA Custom file in assets/fonts/) */
+@font-face{
+  font-family:'GEVORA Custom';
+  src:local('GEVORA Custom'),
+      url('assets/fonts/GevoraCustom.woff2') format('woff2'),
+      url('assets/fonts/GevoraCustom.woff') format('woff'),
+      url('assets/fonts/GevoraCustom.ttf') format('truetype');
+  font-weight:500;
+  font-style:normal;
+  font-display:swap;
+}
+
 :root{
-  --charcoal:#232326;
-  --charcoal-2:#2D2D32;
-  --ink:#232326;
-  --slate:#64646B;
-  --paper:#F5F6F8;
-  --white:#FFFFFF;
-  --line:#E5E6EB;
-  --crimson:#EB365C;
-  --crimson-deep:#C82246;
-  --crimson-soft:#FDF2F4;
-  --crimson-border:rgba(235,54,92,.22);
+  --brand-primary:#D62848;
+  --brand-primary-deep:#B31E3A;
+  --brand-dark:#141418;
+  --brand-dark-2:#1D1D23;
+  --brand-light:#F8F8FA;
+  --brand-white:#FFFFFF;
+  --brand-slate:#5C5C66;
+  --brand-line:#E4E4EB;
+  --brand-soft:#FBE9ED;
+  --brand-gradient-light:linear-gradient(180deg,#D62848 0%,#D62848 8%,#141418 100%);
+  --brand-gradient-primary:linear-gradient(180deg,#F8F8FA 0%,#F8F8FA 8%,#141418 100%);
+  --brand-gradient-dark:linear-gradient(180deg,#D62848 0%,#D62848 8%,#F8F8FA 100%);
+  --brand-font-wordmark:'GEVORA Custom','Avenir Next','Sora',sans-serif;
+  --brand-font-subtitle:'GEVORA Custom','Avenir Next','Sora',sans-serif;
+  --brand-weight-wordmark:500;
+  --brand-weight-subtitle:500;
+  --brand-tracking-wordmark:0.18em;
+  --brand-tracking-subtitle:0.32em;
   --amber:#F59E0B;
   --emerald:#10B981;
   --maxw:1160px;
@@ -32,111 +51,155 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:"Sora",system-ui,-apple-system,sans-serif;font-size:16.5px;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--brand-light);color:var(--brand-dark);font-family:"Sora",system-ui,-apple-system,sans-serif;font-size:16.5px;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--crimson);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:2px solid var(--brand-primary);outline-offset:3px;border-radius:6px}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 img,svg{display:block}
 
+/* ---------- Official Brand Lockups ---------- */
+.brand-lockup-h{display:inline-flex;align-items:center;gap:14px;text-decoration:none;flex-shrink:0}
+.brand-mark-box{position:relative;width:36px;height:36px;flex-shrink:0}
+.brand-mark-box svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .3s}
+.brand-mark-box .m-light{opacity:0}
+header.scrolled .brand-mark-box .m-dark{opacity:0}
+header.scrolled .brand-mark-box .m-light{opacity:1}
+
+.brand-wording{display:flex;flex-direction:column;line-height:1.05}
+.brand-wordmark{
+  font-family:var(--brand-font-wordmark);
+  font-weight:var(--brand-weight-wordmark);
+  letter-spacing:var(--brand-tracking-wordmark);
+  text-transform:uppercase;
+  font-size:19px;
+  color:var(--brand-light);
+  transition:color .3s;
+}
+.brand-subtitle{
+  margin-top:3px;
+  font-family:var(--brand-font-subtitle);
+  font-weight:var(--brand-weight-subtitle);
+  letter-spacing:var(--brand-tracking-subtitle);
+  text-transform:uppercase;
+  font-size:8.5px;
+  color:rgba(248,248,250,.8);
+  transition:color .3s;
+}
+header.scrolled .brand-wordmark{color:var(--brand-dark)}
+header.scrolled .brand-subtitle{color:rgba(20,20,24,.82)}
+
 /* ---------- header ---------- */
 header{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
-header.scrolled{background:rgba(255,255,255,.90);backdrop-filter:blur(16px);border-color:var(--line)}
-.topbar{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
-.logo-wrap{position:relative;display:block;height:44px;width:205px;flex-shrink:0;text-decoration:none}
-.logo-wrap svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .3s}
-.logo-wrap .l-light{opacity:0}
-header.scrolled .logo-wrap .l-dark{opacity:0}
-header.scrolled .logo-wrap .l-light{opacity:1}
-
+header.scrolled{background:rgba(248,248,250,.92);backdrop-filter:blur(16px);border-color:var(--brand-line)}
+.topbar{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
 .nav{display:flex;align-items:center;gap:26px}
-.nav a{text-decoration:none;font-size:14.5px;font-weight:500;color:rgba(255,255,255,.78);transition:color .2s}
-.nav a:hover{color:#fff}
-header.scrolled .nav a{color:var(--slate)}
-header.scrolled .nav a:hover{color:var(--ink)}
-.lang{display:inline-flex;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:3px}
-header.scrolled .lang{border-color:var(--line)}
-.lang button{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;color:rgba(255,255,255,.75);transition:background .2s,color .2s}
-header.scrolled .lang button{color:var(--slate)}
-.lang button[aria-pressed="true"],header.scrolled .lang button[aria-pressed="true"]{background:var(--crimson);color:#fff}
-.lang button:focus-visible{outline:2px solid var(--crimson)}
+.nav a{text-decoration:none;font-size:14.5px;font-weight:500;color:rgba(248,248,250,.78);transition:color .2s}
+.nav a:hover{color:var(--brand-light)}
+header.scrolled .nav a{color:var(--brand-slate)}
+header.scrolled .nav a:hover{color:var(--brand-dark)}
+.lang{display:inline-flex;border:1px solid rgba(248,248,250,.22);border-radius:999px;padding:3px}
+header.scrolled .lang{border-color:var(--brand-line)}
+.lang button{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;color:rgba(248,248,250,.75);transition:background .2s,color .2s}
+header.scrolled .lang button{color:var(--brand-slate)}
+.lang button[aria-pressed="true"],header.scrolled .lang button[aria-pressed="true"]{background:var(--brand-primary);color:var(--brand-light)}
+.lang button:focus-visible{outline:2px solid var(--brand-primary)}
 
 /* ---------- hero ---------- */
-.hero{position:relative;background:var(--charcoal);color:#fff;padding:156px 0 116px;overflow:hidden;isolation:isolate}
-.hero::before{content:"";position:absolute;width:880px;height:880px;right:-240px;top:-220px;background:radial-gradient(closest-side,rgba(235,54,92,.28),rgba(200,34,70,.12) 55%,transparent 72%);z-index:-1;animation:glow 9s ease-in-out infinite alternate}
-.hero::after{content:"";position:absolute;width:540px;height:540px;left:-180px;bottom:-260px;background:radial-gradient(closest-side,rgba(235,54,92,.12),transparent 70%);z-index:-1}
+.hero{position:relative;background:var(--brand-dark);color:var(--brand-light);padding:156px 0 116px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;width:880px;height:880px;right:-240px;top:-220px;background:radial-gradient(closest-side,rgba(214,40,72,.26),rgba(214,40,72,.09) 55%,transparent 72%);z-index:-1;animation:glow 9s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;width:540px;height:540px;left:-180px;bottom:-260px;background:radial-gradient(closest-side,rgba(214,40,72,.10),transparent 70%);z-index:-1}
 @keyframes glow{to{transform:translate(-36px,26px) scale(1.06)}}
 .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-.eyebrow{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--crimson)}
+.eyebrow{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-primary)}
 h1{margin-top:20px;font-size:clamp(40px,5.6vw,72px);line-height:1.02;letter-spacing:-0.035em;font-weight:600;max-width:13ch}
 h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 h1 .ln>span{display:block}
-.hero .lede{margin-top:26px;font-size:19px;line-height:1.55;color:rgba(255,255,255,.76);max-width:46ch}
+.hero .lede{margin-top:26px;font-size:19px;line-height:1.55;color:rgba(248,248,250,.76);max-width:46ch}
 .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15.5px;transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s,box-shadow .25s}
 .btn:hover{transform:translateY(-2px)}
-.btn.primary{background:var(--crimson);color:#fff;box-shadow:0 12px 28px -10px rgba(235,54,92,.55)}
-.btn.primary:hover{background:var(--crimson-deep);box-shadow:0 16px 32px -10px rgba(235,54,92,.65)}
-.btn.line{border:1px solid rgba(255,255,255,.28);color:#fff}
-.btn.line:hover{border-color:#fff;background:rgba(255,255,255,.06)}
-.btn.dark{background:var(--charcoal);color:#fff}
-.btn.dark:hover{background:#111113}
-.status{margin-top:28px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:rgba(255,255,255,.52)}
+.btn.primary{background:var(--brand-primary);color:var(--brand-light);box-shadow:0 12px 28px -10px rgba(214,40,72,.55)}
+.btn.primary:hover{background:var(--brand-primary-deep);box-shadow:0 16px 32px -10px rgba(214,40,72,.65)}
+.btn.line{border:1px solid rgba(248,248,250,.28);color:var(--brand-light)}
+.btn.line:hover{border-color:var(--brand-light);background:rgba(248,248,250,.06)}
+.btn.dark{background:var(--brand-dark);color:var(--brand-light)}
+.btn.dark:hover{background:#09090B}
+.status{margin-top:28px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:rgba(248,248,250,.54)}
 
-/* Hero Naiama architectural emblem */
-.emblem-stage{width:100%;max-width:440px;justify-self:end;position:relative}
-.emblem-card{position:relative;border-radius:32px;background:linear-gradient(155deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.10);padding:44px 36px;box-shadow:0 40px 80px -36px rgba(0,0,0,.65);backdrop-filter:blur(10px)}
-.emblem-svg{width:100%;height:auto;overflow:visible}
-.emblem-float{animation:float 7s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-8px)}}
-.emblem-meta{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;font-family:"IBM Plex Mono",monospace;font-size:12px;color:rgba(255,255,255,.62)}
-.emblem-meta strong{color:#fff;font-weight:600}
+/* Hero Official Vertical Lockup Card */
+.emblem-stage{width:100%;max-width:420px;justify-self:end;position:relative}
+.emblem-card{position:relative;border-radius:32px;background:linear-gradient(155deg,rgba(248,248,250,.045),rgba(248,248,250,.015));border:1px solid rgba(248,248,250,.10);padding:48px 36px 32px;box-shadow:0 40px 80px -36px rgba(0,0,0,.7);backdrop-filter:blur(10px);text-align:center}
+.lockup-vertical{display:flex;flex-direction:column;align-items:center;gap:26px}
+.lockup-vertical svg{width:120px;height:120px;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.lockup-vertical .v-wordmark{
+  font-family:var(--brand-font-wordmark);
+  font-weight:var(--brand-weight-wordmark);
+  letter-spacing:var(--brand-tracking-wordmark);
+  text-transform:uppercase;
+  font-size:28px;
+  color:var(--brand-light);
+  line-height:1;
+}
+.lockup-vertical .v-subtitle{
+  margin-top:8px;
+  font-family:var(--brand-font-subtitle);
+  font-weight:var(--brand-weight-subtitle);
+  letter-spacing:var(--brand-tracking-subtitle);
+  text-transform:uppercase;
+  font-size:11.5px;
+  color:rgba(248,248,250,.80);
+  line-height:1;
+}
+.emblem-meta{margin-top:34px;padding-top:18px;border-top:1px solid rgba(248,248,250,.1);display:flex;justify-content:space-between;align-items:center;font-family:"IBM Plex Mono",monospace;font-size:12px;color:rgba(248,248,250,.62)}
+.emblem-meta strong{color:var(--brand-light);font-weight:600}
 
 /* ---------- sections ---------- */
 section{padding:116px 0}
-.kicker{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--crimson)}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-primary)}
 h2{margin-top:12px;font-size:clamp(32px,4.2vw,52px);line-height:1.06;letter-spacing:-0.03em;font-weight:600;max-width:17ch}
-.intro{margin-top:18px;font-size:18.5px;color:var(--slate);max-width:54ch}
+.intro{margin-top:18px;font-size:18.5px;color:var(--brand-slate);max-width:54ch}
 
 /* ---------- broker ---------- */
-#broker{background:var(--white)}
-.compare{margin-top:52px;border:1px solid var(--line);border-radius:28px;padding:28px;background:var(--paper)}
-.switch{display:inline-flex;position:relative;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:4px}
-.switch button{all:unset;position:relative;z-index:1;cursor:pointer;padding:10px 22px;font-weight:600;font-size:14.5px;color:var(--slate);border-radius:999px;transition:color .3s}
-.switch button[aria-pressed="true"]{color:#fff}
-.switch button:focus-visible{outline:2px solid var(--crimson)}
-.switch .knob{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--charcoal);transition:transform .45s var(--ease),width .45s var(--ease),background .45s}
-.compare[data-state="naiama"] .knob{background:linear-gradient(100deg,var(--crimson),var(--crimson-deep))}
+#broker{background:var(--brand-white)}
+.compare{margin-top:52px;border:1px solid var(--brand-line);border-radius:28px;padding:28px;background:var(--brand-light)}
+.switch{display:inline-flex;position:relative;background:var(--brand-white);border:1px solid var(--brand-line);border-radius:999px;padding:4px}
+.switch button{all:unset;position:relative;z-index:1;cursor:pointer;padding:10px 22px;font-weight:600;font-size:14.5px;color:var(--brand-slate);border-radius:999px;transition:color .3s}
+.switch button[aria-pressed="true"]{color:var(--brand-light)}
+.switch button:focus-visible{outline:2px solid var(--brand-primary)}
+.switch .knob{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--brand-dark);transition:transform .45s var(--ease),width .45s var(--ease),background .45s}
+.compare[data-state="naiama"] .knob{background:linear-gradient(100deg,var(--brand-primary),var(--brand-primary-deep))}
 .rows{list-style:none;margin-top:24px;display:grid;gap:12px}
-.rows li{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:18px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
-.rows .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--paper);color:var(--slate);transition:background .45s,color .45s}
-.compare[data-state="naiama"] .rows .ic{background:var(--crimson-soft);color:var(--crimson)}
+.rows li{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:18px;background:var(--brand-white);border:1px solid var(--brand-line);border-radius:18px;padding:20px 22px}
+.rows .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--brand-light);color:var(--brand-slate);transition:background .45s,color .45s}
+.compare[data-state="naiama"] .rows .ic{background:var(--brand-soft);color:var(--brand-primary)}
 .rows .ic svg{width:22px;height:22px}
 .flip{display:grid}
 .flip>span{grid-area:1/1;font-size:17.5px;transition:opacity .4s var(--ease),transform .4s var(--ease)}
-.flip .c{opacity:0;transform:translateY(10px);font-weight:600;color:var(--charcoal)}
+.flip .c{opacity:0;transform:translateY(10px);font-weight:600;color:var(--brand-dark)}
 .compare[data-state="naiama"] .flip .t{opacity:0;transform:translateY(-10px)}
 .compare[data-state="naiama"] .flip .c{opacity:1;transform:none}
 .rows li:nth-child(2) .flip>span{transition-delay:.06s}
 .rows li:nth-child(3) .flip>span{transition-delay:.12s}
 
 .benefits{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.benefit{padding:28px 24px 30px;border-radius:24px;background:var(--charcoal);color:#fff;position:relative;overflow:hidden;transition:transform .35s var(--ease)}
+.benefit{padding:28px 24px 30px;border-radius:24px;background:var(--brand-dark);color:var(--brand-light);position:relative;overflow:hidden;transition:transform .35s var(--ease)}
 .benefit:hover{transform:translateY(-4px)}
-.benefit::after{content:"";position:absolute;inset:auto -40% -60% auto;width:220px;height:220px;background:radial-gradient(closest-side,rgba(235,54,92,.42),transparent);transition:transform .6s var(--ease)}
+.benefit::after{content:"";position:absolute;inset:auto -40% -60% auto;width:220px;height:220px;background:radial-gradient(closest-side,rgba(214,40,72,.38),transparent);transition:transform .6s var(--ease)}
 .benefit:hover::after{transform:translate(-26px,-26px)}
 .benefit svg{width:34px;height:34px}
 .benefit h3{margin-top:32px;font-size:21px;line-height:1.2;letter-spacing:-0.02em;font-weight:600}
-.benefit p{margin-top:12px;color:rgba(255,255,255,.7);font-size:15.5px}
+.benefit p{margin-top:12px;color:rgba(248,248,250,.7);font-size:15.5px}
 
 /* ---------- coverage ---------- */
 .cov-grid{margin-top:60px;display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
-.cov{grid-column:span 2;background:var(--white);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s}
-.cov:hover{transform:translateY(-4px);box-shadow:0 24px 48px -24px rgba(35,35,38,.18);border-color:rgba(235,54,92,.35)}
-.art{aspect-ratio:16/10;background:linear-gradient(160deg,#F5F6F8,#FDF2F4);display:grid;place-items:center;overflow:hidden}
+.cov{grid-column:span 2;background:var(--brand-white);border:1px solid var(--brand-line);border-radius:26px;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s}
+.cov:hover{transform:translateY(-4px);box-shadow:0 24px 48px -24px rgba(20,20,24,.18);border-color:rgba(214,40,72,.35)}
+.art{aspect-ratio:16/10;background:linear-gradient(160deg,#F8F8FA,#FBE9ED);display:grid;place-items:center;overflow:hidden}
 .art svg{width:78%;height:auto;overflow:visible}
 .cov .txt{padding:24px 26px 28px}
 .cov h3{font-size:21px;letter-spacing:-0.02em;font-weight:600}
-.cov p{margin-top:8px;color:var(--slate);font-size:15.5px}
+.cov p{margin-top:8px;color:var(--brand-slate);font-size:15.5px}
 
 /* illustration motion */
 @media (prefers-reduced-motion:no-preference){
@@ -161,68 +224,69 @@ h2{margin-top:12px;font-size:clamp(32px,4.2vw,52px);line-height:1.06;letter-spac
 }
 
 /* ---------- intelligence ---------- */
-#intelligence{background:var(--white)}
+#intelligence{background:var(--brand-white)}
 .intel{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .pillars{margin-top:40px;display:grid;gap:28px}
 .pillar h3{font-size:21px;font-weight:700;letter-spacing:-0.02em;display:flex;align-items:center;gap:12px}
-.pillar h3 i{width:10px;height:10px;border-radius:3px;background:var(--crimson)}
+.pillar h3 i{width:10px;height:10px;border-radius:3px;background:var(--brand-primary)}
 .pillar ul{list-style:none;margin-top:12px;display:grid;gap:8px}
-.pillar li{color:var(--slate);padding-left:22px;position:relative;font-size:15.5px}
-.pillar li::before{content:"";position:absolute;left:0;top:.68em;width:10px;height:2px;border-radius:2px;background:var(--crimson);opacity:.45}
+.pillar li{color:var(--brand-slate);padding-left:22px;position:relative;font-size:15.5px}
+.pillar li::before{content:"";position:absolute;left:0;top:.68em;width:10px;height:2px;border-radius:2px;background:var(--brand-primary);opacity:.45}
 
-.brief{background:var(--charcoal);color:#fff;border-radius:28px;padding:30px;box-shadow:0 40px 80px -40px rgba(35,35,38,.5);position:relative;overflow:hidden}
-.brief::before{content:"";position:absolute;width:420px;height:420px;right:-180px;top:-200px;background:radial-gradient(closest-side,rgba(235,54,92,.36),transparent)}
+.brief{background:var(--brand-dark);color:var(--brand-light);border-radius:28px;padding:30px;box-shadow:0 40px 80px -40px rgba(20,20,24,.55);position:relative;overflow:hidden}
+.brief::before{content:"";position:absolute;width:420px;height:420px;right:-180px;top:-200px;background:radial-gradient(closest-side,rgba(214,40,72,.32),transparent)}
 .brief-top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative}
 .brief-top strong{font-size:17px;font-weight:700}
-.tag{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(235,54,92,.18);color:#FF8DA3;border:1px solid rgba(235,54,92,.3)}
-.brief-sub{margin-top:6px;font-size:14px;color:rgba(255,255,255,.58);position:relative}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(214,40,72,.18);color:#FF94A8;border:1px solid rgba(214,40,72,.32)}
+.brief-sub{margin-top:6px;font-size:14px;color:rgba(248,248,250,.58);position:relative}
 .meters{margin-top:24px;display:grid;gap:14px;position:relative}
 .meter{display:grid;grid-template-columns:110px 1fr 64px;align-items:center;gap:12px;font-size:14px}
-.meter span:first-child{color:rgba(255,255,255,.78)}
-.bar{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--crimson),#FF7A96);transition:width 1.4s var(--ease)}
+.meter span:first-child{color:rgba(248,248,250,.78)}
+.bar{height:8px;border-radius:999px;background:rgba(248,248,250,.1);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--brand-primary),#FF708A);transition:width 1.4s var(--ease)}
 .brief.in .bar i{width:var(--w)}
 .meter b{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600}
 .cards{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
-.mini{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px 16px;opacity:0;transform:translateY(10px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.mini{background:rgba(248,248,250,.05);border:1px solid rgba(248,248,250,.09);border-radius:16px;padding:14px 16px;opacity:0;transform:translateY(10px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .brief.in .mini{opacity:1;transform:none}
 .brief.in .mini:nth-child(2){transition-delay:.15s}
 .brief.in .mini:nth-child(3){transition-delay:.3s}
 .brief.in .mini:nth-child(4){transition-delay:.45s}
-.mini small{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,.5)}
+.mini small{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:rgba(248,248,250,.5)}
 .mini p{margin-top:5px;font-size:14px;font-weight:600;line-height:1.35}
 .mini.warn p{color:#FBBF24}
 .mini.ok p{color:#34D399}
-.note{margin-top:16px;font-size:12px;color:rgba(255,255,255,.42);position:relative}
+.note{margin-top:16px;font-size:12px;color:rgba(248,248,250,.42);position:relative}
 
 /* ---------- process ---------- */
-#come-funziona{background:var(--charcoal);color:#fff;position:relative;overflow:hidden}
-#come-funziona .intro{color:rgba(255,255,255,.68)}
+#come-funziona{background:var(--brand-dark);color:var(--brand-light);position:relative;overflow:hidden}
+#come-funziona .intro{color:rgba(248,248,250,.68)}
 .steps{list-style:none;margin-top:68px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative}
-.track{position:absolute;left:0;right:0;top:23px;height:2px;background:rgba(255,255,255,.12)}
-.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--crimson),#FF7A96);transition:width 1.6s var(--ease)}
+.track{position:absolute;left:0;right:0;top:23px;height:2px;background:rgba(248,248,250,.12)}
+.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand-primary),#FF708A);transition:width 1.6s var(--ease)}
 .steps.in .track i{width:100%}
 .steps li{position:relative}
-.dot{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--charcoal-2);border:1px solid rgba(255,255,255,.2);font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:16px;position:relative;z-index:1;transition:background .5s,border-color .5s,color .5s}
-.steps.in li .dot{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+.dot{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--brand-dark-2);border:1px solid rgba(248,248,250,.2);font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:16px;position:relative;z-index:1;transition:background .5s,border-color .5s,color .5s}
+.steps.in li .dot{background:var(--brand-primary);color:var(--brand-light);border-color:var(--brand-primary)}
 .steps.in li:nth-child(3) .dot{transition-delay:.5s}
 .steps.in li:nth-child(4) .dot{transition-delay:1s}
 .steps h3{margin-top:28px;font-size:23px;letter-spacing:-0.02em;font-weight:600}
-.steps p{margin-top:10px;color:rgba(255,255,255,.68);max-width:32ch;font-size:15.5px}
+.steps p{margin-top:10px;color:rgba(248,248,250,.68);max-width:32ch;font-size:15.5px}
 
-/* ---------- careers (Naiama Primary Crimson Card) ---------- */
-.careers-card{border-radius:32px;padding:64px;background:linear-gradient(125deg,var(--crimson),var(--crimson-deep));color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;box-shadow:0 32px 64px -28px rgba(235,54,92,.45)}
-.careers-card h2{color:#fff;margin-top:0}
-.careers-card .intro{color:rgba(255,255,255,.88)}
+/* ---------- careers (Official Primary #D62848 Surface — #F8F8FA text, zero #D62848 strokes) ---------- */
+.careers-card{border-radius:32px;padding:64px;background:var(--brand-primary);color:var(--brand-light);display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;box-shadow:0 32px 64px -28px rgba(214,40,72,.45)}
+.careers-card-head{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.careers-card-head svg{width:40px;height:40px;flex-shrink:0}
+.careers-card h2{color:var(--brand-light);margin-top:0}
+.careers-card .intro{color:rgba(248,248,250,.90)}
 
 /* ---------- footer ---------- */
-footer{background:var(--charcoal);color:rgba(255,255,255,.65);padding:72px 0 44px;font-size:15px}
+footer{background:var(--brand-dark);color:rgba(248,248,250,.65);padding:72px 0 44px;font-size:15px}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;align-items:start}
-.foot-logo{height:44px;width:205px}
-.foot strong{display:block;color:#fff;font-weight:600;margin-bottom:8px}
+.foot strong{display:block;color:var(--brand-light);font-weight:600;margin-bottom:8px}
 .foot a{text-decoration:none}
-.foot a:hover{color:#fff;text-decoration:underline}
-.legal{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;max-width:84ch;color:rgba(255,255,255,.45)}
+.foot a:hover{color:var(--brand-light);text-decoration:underline}
+.legal{margin-top:56px;padding-top:22px;border-top:1px solid rgba(248,248,250,.1);font-size:13px;max-width:84ch;color:rgba(248,248,250,.45)}
 
 /* ---------- reveal ---------- */
 @media (prefers-reduced-motion:no-preference){
@@ -271,7 +335,9 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.65);padding:72px 0 44p
   .wrap{padding:0 16px}
   .nav{gap:14px}
   .nav a{font-size:13.5px}
-  .logo-wrap{width:168px;height:38px}
+  .brand-wordmark{font-size:16px}
+  .brand-subtitle{font-size:7.5px}
+  .brand-mark-box{width:32px;height:32px}
   .benefits{grid-template-columns:1fr}
   .cov-grid{grid-template-columns:1fr}
   .compare{padding:16px;border-radius:22px}
@@ -288,35 +354,37 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.65);padding:72px 0 44p
 
 <header id="hdr">
   <div class="wrap topbar">
-    <a href="#top" class="logo-wrap" aria-label="Naiama Assicurazioni">
-      <!-- Dark background logo -->
-      <svg class="l-dark" viewBox="0 0 260 56" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="hdr-g-dark" x1="22" y1="8" x2="22" y2="48" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#EB365C"/><stop offset="1" stop-color="#FFFFFF"/>
-          </linearGradient>
-        </defs>
-        <line x1="9" y1="10" x2="9" y2="46" stroke="url(#hdr-g-dark)" stroke-width="3.2" stroke-linecap="round"/>
-        <line x1="35" y1="10" x2="35" y2="46" stroke="url(#hdr-g-dark)" stroke-width="3.2" stroke-linecap="round"/>
-        <polyline points="14.5,14 22,23.5 29.5,14" stroke="url(#hdr-g-dark)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <polyline points="14.5,26 22,35.5 29.5,26" stroke="url(#hdr-g-dark)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="52" y="29" fill="#FFFFFF" font-family="Cormorant Garamond, Georgia, serif" font-size="23" font-weight="700" letter-spacing="5.5">NAIAMA</text>
-        <text x="53" y="43" fill="#B8B8C0" font-family="Sora, sans-serif" font-size="8.5" font-weight="500" letter-spacing="3.6">ASSICURAZIONI</text>
-      </svg>
-      <!-- Light background logo -->
-      <svg class="l-light" viewBox="0 0 260 56" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="hdr-g-light" x1="22" y1="8" x2="22" y2="48" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#EB365C"/><stop offset="1" stop-color="#232326"/>
-          </linearGradient>
-        </defs>
-        <line x1="9" y1="10" x2="9" y2="46" stroke="url(#hdr-g-light)" stroke-width="3.2" stroke-linecap="round"/>
-        <line x1="35" y1="10" x2="35" y2="46" stroke="url(#hdr-g-light)" stroke-width="3.2" stroke-linecap="round"/>
-        <polyline points="14.5,14 22,23.5 29.5,14" stroke="url(#hdr-g-light)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <polyline points="14.5,26 22,35.5 29.5,26" stroke="url(#hdr-g-light)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="52" y="29" fill="#232326" font-family="Cormorant Garamond, Georgia, serif" font-size="23" font-weight="700" letter-spacing="5.5">NAIAMA</text>
-        <text x="53" y="43" fill="#64646B" font-family="Sora, sans-serif" font-size="8.5" font-weight="500" letter-spacing="3.6">ASSICURAZIONI</text>
-      </svg>
+    <a href="#top" class="brand-lockup-h" aria-label="NAIAMA Assicurazioni">
+      <span class="brand-mark-box" aria-hidden="true">
+        <!-- Official SVG Dark Surface -->
+        <svg class="m-dark" viewBox="0 0 120 120" width="120" height="120">
+          <defs>
+            <linearGradient id="hdr-dark" gradientUnits="userSpaceOnUse" x1="60" y1="14" x2="60" y2="106">
+              <stop offset="0%" stop-color="#D62848"/><stop offset="8%" stop-color="#D62848"/><stop offset="100%" stop-color="#F8F8FA"/>
+            </linearGradient>
+          </defs>
+          <path d="M 13 14.5 L 13 105.5" fill="none" stroke="url(#hdr-dark)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 107 14.5 L 107 105.5" fill="none" stroke="url(#hdr-dark)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 34 18.5 L 60 50.5 L 86 18.5" fill="none" stroke="url(#hdr-dark)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 34 69.5 L 60 101.5 L 86 69.5" fill="none" stroke="url(#hdr-dark)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <!-- Official SVG Light Surface -->
+        <svg class="m-light" viewBox="0 0 120 120" width="120" height="120">
+          <defs>
+            <linearGradient id="hdr-light" gradientUnits="userSpaceOnUse" x1="60" y1="14" x2="60" y2="106">
+              <stop offset="0%" stop-color="#D62848"/><stop offset="8%" stop-color="#D62848"/><stop offset="100%" stop-color="#141418"/>
+            </linearGradient>
+          </defs>
+          <path d="M 13 14.5 L 13 105.5" fill="none" stroke="url(#hdr-light)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 107 14.5 L 107 105.5" fill="none" stroke="url(#hdr-light)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 34 18.5 L 60 50.5 L 86 18.5" fill="none" stroke="url(#hdr-light)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 34 69.5 L 60 101.5 L 86 69.5" fill="none" stroke="url(#hdr-light)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="brand-wording">
+        <span class="brand-wordmark">NAIAMA</span>
+        <span class="brand-subtitle">ASSICURAZIONI</span>
+      </span>
     </a>
 
     <nav class="nav" aria-label="Principale">
@@ -339,9 +407,9 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.65);padding:72px 0 44p
     <div>
       <span class="eyebrow fade" data-i18n="eyebrow">MGA Agentica · Milano</span>
       <h1 data-i18n="h1"><span class="ln"><span>L'assicurazione</span></span><span class="ln"><span>d'impresa, alla velocità</span></span><span class="ln"><span>del software.</span></span></h1>
-      <p class="lede fade" data-i18n="lede">Naiama Assicurazioni è la MGA per i rischi commercial che lavora con i broker. I nostri agenti AI leggono, analizzano e quotano. I nostri underwriter decidono. Tu chiudi prima.</p>
+      <p class="lede fade" data-i18n="lede">NAIAMA Assicurazioni è la MGA per i rischi commercial che lavora con i broker. I nostri agenti AI leggono, analizzano e quotano. I nostri underwriter decidono. Tu chiudi prima.</p>
       <div class="ctas fade">
-        <a class="btn primary" href="mailto:broker@naiama-assicurazioni.it?subject=Broker%20partner%20Naiama%20Assicurazioni" data-i18n="cta1">Diventa broker partner</a>
+        <a class="btn primary" href="mailto:broker@naiama-assicurazioni.it?subject=Broker%20partner%20NAIAMA" data-i18n="cta1">Diventa broker partner</a>
         <a class="btn line" href="#come-funziona" data-i18n="cta2">Guarda come funziona</a>
       </div>
       <p class="status fade" data-i18n="status">In costruzione a Milano. Operativi dal 2027.</p>
@@ -349,28 +417,23 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.65);padding:72px 0 44p
 
     <div class="emblem-stage fade">
       <div class="emblem-card">
-        <svg class="emblem-svg emblem-float" viewBox="0 0 260 210" role="img" aria-label="Monogramma architettonico Naiama Assicurazioni">
-          <defs>
-            <linearGradient id="hero-m-grad" x1="130" y1="22" x2="130" y2="162" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#EB365C"/>
-              <stop offset=".55" stop-color="#FF7A96"/>
-              <stop offset="1" stop-color="#FFFFFF"/>
-            </linearGradient>
-            <linearGradient id="hero-m-ghost" x1="130" y1="22" x2="130" y2="162" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#EB365C" stop-opacity=".28"/>
-              <stop offset="1" stop-color="#FFFFFF" stop-opacity=".04"/>
-            </linearGradient>
-          </defs>
-          <!-- Subtle concentric architectural depth lines -->
-          <line x1="48" y1="36" x2="48" y2="148" stroke="url(#hero-m-ghost)" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="212" y1="36" x2="212" y2="148" stroke="url(#hero-m-ghost)" stroke-width="1.5" stroke-linecap="round"/>
-          <!-- Main Naiama Conca Alto monogram -->
-          <line x1="72" y1="24" x2="72" y2="156" stroke="url(#hero-m-grad)" stroke-width="10" stroke-linecap="round"/>
-          <line x1="188" y1="24" x2="188" y2="156" stroke="url(#hero-m-grad)" stroke-width="10" stroke-linecap="round"/>
-          <polyline points="96,38 130,76 164,38" fill="none" stroke="url(#hero-m-grad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-          <polyline points="96,86 130,124 164,86" fill="none" stroke="url(#hero-m-grad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="130" y="186" text-anchor="middle" fill="#FFFFFF" font-family="Cormorant Garamond, Georgia, serif" font-size="22" font-weight="700" letter-spacing="7">NAIAMA</text>
-        </svg>
+        <div class="lockup-vertical">
+          <svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Monogramma NAIAMA Assicurazioni — La Conca Vista dall'Alto">
+            <defs>
+              <linearGradient id="hero-bg" gradientUnits="userSpaceOnUse" x1="60" y1="14" x2="60" y2="106">
+                <stop offset="0%" stop-color="#D62848"/><stop offset="8%" stop-color="#D62848"/><stop offset="100%" stop-color="#F8F8FA"/>
+              </linearGradient>
+            </defs>
+            <path d="M 13 14.5 L 13 105.5" fill="none" stroke="url(#hero-bg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 107 14.5 L 107 105.5" fill="none" stroke="url(#hero-bg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 34 18.5 L 60 50.5 L 86 18.5" fill="none" stroke="url(#hero-bg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 34 69.5 L 60 101.5 L 86 69.5" fill="none" stroke="url(#hero-bg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <div class="v-wordmark">NAIAMA</div>
+            <div class="v-subtitle">ASSICURAZIONI</div>
+          </div>
+        </div>
         <div class="emblem-meta">
           <span data-i18n="em_l">Commercial Lines · Italia</span>
           <strong data-i18n="em_r">6 Linee · SLA Certo</strong>
@@ -384,13 +447,13 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.65);padding:72px 0 44p
   <div class="wrap">
     <p class="kicker rv" data-i18n="k1">Per i broker</p>
     <h2 class="rv" data-i18n="b_h2">Fatta per chi fa il broker.</h2>
-    <p class="intro rv" data-i18n="b_intro">Moduli rifatti tre volte, quotazioni che arrivano quando capita, nessuno da chiamare. Conosciamo il problema. Naiama nasce per toglierlo di mezzo.</p>
+    <p class="intro rv" data-i18n="b_intro">Moduli rifatti tre volte, quotazioni che arrivano quando capita, nessuno da chiamare. Conosciamo il problema. NAIAMA nasce per toglierlo di mezzo.</p>
 
     <div class="compare rv" id="compare" data-state="today">
       <div class="switch" role="group" aria-label="Confronto">
         <span class="knob" aria-hidden="true"></span>
         <button type="button" data-s="today" aria-pressed="true" data-i18n="sw1">Oggi</button>
-        <button type="button" data-s="naiama" aria-pressed="false" data-i18n="sw2">Con Naiama</button>
+        <button type="button" data-s="naiama" aria-pressed="false" data-i18n="sw2">Con NAIAMA</button>
       </div>
       <ul class="rows" aria-live="polite">
         <li>
@@ -410,7 +473,7 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.65);padding:72px 0 44p
 
     <div class="benefits stagger">
       <article class="benefit">
-        <svg viewBox="0 0 32 32" fill="none" stroke="url(#bgr)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="bgr" x1="0" y1="32" x2="32" y2="0"><stop stop-color="#EB365C"/><stop offset="1" stop-color="#FFB3C2"/></linearGradient></defs><path d="M16 21V5M9 12l7-7 7 7"/><path d="M5 21v4a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-4"/></svg>
+        <svg viewBox="0 0 32 32" fill="none" stroke="url(#bgr)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="bgr" x1="0" y1="32" x2="32" y2="0"><stop stop-color="#D62848"/><stop offset="1" stop-color="#F8F8FA"/></linearGradient></defs><path d="M16 21V5M9 12l7-7 7 7"/><path d="M5 21v4a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-4"/></svg>
         <h3 data-i18n="b1t">Un invio, zero doppioni</h3>
         <p data-i18n="b1d">Questionario, polizza in scadenza, perizie: carichi tutto in un colpo, nel formato che hai.</p>
       </article>
@@ -445,14 +508,14 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.65);padding:72px 0 44p
         <div class="art" aria-hidden="true">
           <svg viewBox="0 0 220 140">
             <g class="a-drift"><g fill="#fff"><ellipse cx="58" cy="30" rx="26" ry="13"/><ellipse cx="80" cy="24" rx="20" ry="15"/><ellipse cx="96" cy="32" rx="18" ry="11"/></g>
-            <g class="a-rain" stroke="#EB365C" stroke-width="2.4" stroke-linecap="round"><line x1="62" y1="48" x2="59" y2="56"/><line x1="76" y1="50" x2="73" y2="58"/><line x1="90" y1="48" x2="87" y2="56"/><line x1="104" y1="50" x2="101" y2="58"/></g></g>
-            <rect x="20" y="124" width="180" height="4" rx="2" fill="#D5D7DE"/>
-            <path d="M40 124V82l26-16v16l26-16v16l26-16v58z" fill="#232326"/>
-            <rect x="118" y="58" width="62" height="66" rx="4" fill="#EB365C"/>
-            <rect x="150" y="34" width="12" height="26" fill="#232326"/>
-            <g fill="#FDF2F4"><rect x="126" y="70" width="12" height="10" rx="2"/><rect x="144" y="70" width="12" height="10" rx="2"/><rect x="162" y="70" width="12" height="10" rx="2"/><rect x="126" y="88" width="12" height="10" rx="2"/><rect x="144" y="88" width="12" height="10" rx="2" class="a-blink"/><rect x="162" y="88" width="12" height="10" rx="2"/></g>
-            <rect x="140" y="104" width="18" height="20" rx="2" fill="#232326"/>
-            <g fill="#EB365C"><rect x="50" y="98" width="10" height="8" rx="1.5"/><rect x="74" y="98" width="10" height="8" rx="1.5"/><rect x="98" y="98" width="10" height="8" rx="1.5"/></g>
+            <g class="a-rain" stroke="#D62848" stroke-width="2.4" stroke-linecap="round"><line x1="62" y1="48" x2="59" y2="56"/><line x1="76" y1="50" x2="73" y2="58"/><line x1="90" y1="48" x2="87" y2="56"/><line x1="104" y1="50" x2="101" y2="58"/></g></g>
+            <rect x="20" y="124" width="180" height="4" rx="2" fill="#D5D5DE"/>
+            <path d="M40 124V82l26-16v16l26-16v16l26-16v58z" fill="#141418"/>
+            <rect x="118" y="58" width="62" height="66" rx="4" fill="#D62848"/>
+            <rect x="150" y="34" width="12" height="26" fill="#141418"/>
+            <g fill="#F8F8FA"><rect x="126" y="70" width="12" height="10" rx="2"/><rect x="144" y="70" width="12" height="10" rx="2"/><rect x="162" y="70" width="12" height="10" rx="2"/><rect x="126" y="88" width="12" height="10" rx="2"/><rect x="144" y="88" width="12" height="10" rx="2" class="a-blink"/><rect x="162" y="88" width="12" height="10" rx="2"/></g>
+            <rect x="140" y="104" width="18" height="20" rx="2" fill="#141418"/>
+            <g fill="#D62848"><rect x="50" y="98" width="10" height="8" rx="1.5"/><rect x="74" y="98" width="10" height="8" rx="1.5"/><rect x="98" y="98" width="10" height="8" rx="1.5"/></g>
           </svg>
         </div>
         <div class="txt"><h3 data-i18n="c1t">Property e Catastrofali</h3><p data-i18n="c1d">Capannoni, macchinari, magazzino. E quando il meteo si mette di traverso, ci siamo anche lì.</p></div>
@@ -462,16 +525,16 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.65);padding:72px 0 44p
       <article class="cov">
         <div class="art" aria-hidden="true">
           <svg viewBox="0 0 220 140">
-            <circle cx="110" cy="66" r="40" fill="none" stroke="#EB365C" stroke-width="2" class="a-pulse"/>
-            <circle cx="110" cy="66" r="40" fill="none" stroke="#232326" stroke-width="1.8" class="a-pulse d2"/>
-            <rect x="52" y="96" width="116" height="10" rx="5" fill="#D5D7DE"/>
-            <rect x="64" y="34" width="92" height="64" rx="8" fill="#232326"/>
-            <rect x="70" y="40" width="80" height="52" rx="4" fill="#2D2D32"/>
-            <path d="M110 46l18 7v12c0 11-8 19-18 22-10-3-18-11-18-22V53z" fill="#EB365C"/>
-            <rect x="102" y="63" width="16" height="13" rx="2.5" fill="#fff"/>
-            <path d="M105 63v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#fff" stroke-width="2.4"/>
-            <g fill="#FF7A96" class="a-blink"><rect x="76" y="46" width="8" height="3" rx="1.5"/><rect x="136" y="84" width="8" height="3" rx="1.5"/></g>
-            <g fill="#FF7A96"><rect x="76" y="84" width="14" height="3" rx="1.5"/><rect x="132" y="46" width="12" height="3" rx="1.5"/></g>
+            <circle cx="110" cy="66" r="40" fill="none" stroke="#D62848" stroke-width="2" class="a-pulse"/>
+            <circle cx="110" cy="66" r="40" fill="none" stroke="#141418" stroke-width="1.8" class="a-pulse d2"/>
+            <rect x="52" y="96" width="116" height="10" rx="5" fill="#D5D5DE"/>
+            <rect x="64" y="34" width="92" height="64" rx="8" fill="#141418"/>
+            <rect x="70" y="40" width="80" height="52" rx="4" fill="#1D1D23"/>
+            <path d="M110 46l18 7v12c0 11-8 19-18 22-10-3-18-11-18-22V53z" fill="#D62848"/>
+            <rect x="102" y="63" width="16" height="13" rx="2.5" fill="#F8F8FA"/>
+            <path d="M105 63v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#F8F8FA" stroke-width="2.4"/>
+            <g fill="#FF708A" class="a-blink"><rect x="76" y="46" width="8" height="3" rx="1.5"/><rect x="136" y="84" width="8" height="3" rx="1.5"/></g>
+            <g fill="#FF708A"><rect x="76" y="84" width="14" height="3" rx="1.5"/><rect x="132" y="46" width="12" height="3" rx="1.5"/></g>
           </svg>
         </div>
         <div class="txt"><h3 data-i18n="c2t">Cyber</h3><p data-i18n="c2d">Ransomware, data breach, sistemi fermi. Gestiamo l'incidente e i danni, tuoi e di terzi.</p></div>
@@ -481,15 +544,15 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.65);padding:72px 0 44p
       <article class="cov">
         <div class="art" aria-hidden="true">
           <svg viewBox="0 0 220 140">
-            <rect x="20" y="124" width="180" height="4" rx="2" fill="#D5D7DE"/>
+            <rect x="20" y="124" width="180" height="4" rx="2" fill="#D5D5DE"/>
             <g class="a-sway">
-              <path d="M58 64a52 40 0 0 1 104 0z" fill="#EB365C"/>
-              <path d="M58 64a17.3 10 0 0 1 34.7 0a17.3 10 0 0 1 34.6 0a17.3 10 0 0 1 34.7 0" fill="#C82246"/>
-              <rect x="108.8" y="20" width="2.4" height="6" fill="#232326"/>
-              <path d="M110 64v38a6 6 0 0 1-12 0" fill="none" stroke="#232326" stroke-width="3" stroke-linecap="round"/>
+              <path d="M58 64a52 40 0 0 1 104 0z" fill="#D62848"/>
+              <path d="M58 64a17.3 10 0 0 1 34.7 0a17.3 10 0 0 1 34.6 0a17.3 10 0 0 1 34.7 0" fill="#B31E3A"/>
+              <rect x="108.8" y="20" width="2.4" height="6" fill="#141418"/>
+              <path d="M110 64v38a6 6 0 0 1-12 0" fill="none" stroke="#141418" stroke-width="3" stroke-linecap="round"/>
             </g>
-            <g fill="#232326"><circle cx="86" cy="86" r="7"/><path d="M76 124v-20a10 10 0 0 1 20 0v20z"/></g>
-            <g fill="#232326"><circle cx="132" cy="84" r="8"/><path d="M121 124v-22a11 11 0 0 1 22 0v22z"/></g>
+            <g fill="#141418"><circle cx="86" cy="86" r="7"/><path d="M76 124v-20a10 10 0 0 1 20 0v20z"/></g>
+            <g fill="#141418"><circle cx="132" cy="84" r="8"/><path d="M121 124v-22a11 11 0 0 1 22 0v22z"/></g>
             <path d="M121 76h22l-2-5a9 9 0 0 0-18 0z" fill="#F59E0B"/>
           </svg>
         </div>
@@ -500,14 +563,14 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.65);padding:72px 0 44p
       <article class="cov">
         <div class="art" aria-hidden="true">
           <svg viewBox="0 0 260 130">
-            <g fill="#232326"><circle cx="70" cy="44" r="10"/><path d="M56 86V66a14 14 0 0 1 28 0v20z"/>
+            <g fill="#141418"><circle cx="70" cy="44" r="10"/><path d="M56 86V66a14 14 0 0 1 28 0v20z"/>
             <circle cx="130" cy="38" r="11"/><path d="M114 86V62a16 16 0 0 1 32 0v24z"/>
             <circle cx="190" cy="44" r="10"/><path d="M176 86V66a14 14 0 0 1 28 0v20z"/></g>
-            <path d="M130 52l-3 6 3 12 3-12z" fill="#EB365C"/>
-            <rect x="30" y="84" width="200" height="12" rx="6" fill="#EB365C"/>
-            <rect x="52" y="96" width="6" height="26" fill="#D5D7DE"/><rect x="202" y="96" width="6" height="26" fill="#D5D7DE"/>
-            <g class="a-bob"><path d="M214 8l16 6v12c0 9-7 15-16 18-9-3-16-9-16-18V14z" fill="#232326"/><path d="M207 25l5 5 9-10" fill="none" stroke="#EB365C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
-            <g class="a-bob" style="animation-delay:.8s"><rect x="96" y="72" width="30" height="12" rx="2" fill="#fff"/><path d="M101 77h14M101 80h9" stroke="#D5D7DE" stroke-width="1.6"/></g>
+            <path d="M130 52l-3 6 3 12 3-12z" fill="#D62848"/>
+            <rect x="30" y="84" width="200" height="12" rx="6" fill="#D62848"/>
+            <rect x="52" y="96" width="6" height="26" fill="#D5D5DE"/><rect x="202" y="96" width="6" height="26" fill="#D5D5DE"/>
+            <g class="a-bob"><path d="M214 8l16 6v12c0 9-7 15-16 18-9-3-16-9-16-18V14z" fill="#141418"/><path d="M207 25l5 5 9-10" fill="none" stroke="#D62848" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <g class="a-bob" style="animation-delay:.8s"><rect x="96" y="72" width="30" height="12" rx="2" fill="#F8F8FA"/><path d="M101 77h14M101 80h9" stroke="#D5D5DE" stroke-width="1.6"/></g>
           </svg>
         </div>
         <div class="txt"><h3 data-i18n="c4t">D&amp;O</h3><p data-i18n="c4d">Per chi siede in CdA: protegge il patrimonio personale di amministratori e manager quando una decisione viene contestata.</p></div>
@@ -519,15 +582,15 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.65);padding:72px 0 44p
           <svg viewBox="0 0 260 130">
             <circle cx="210" cy="30" r="14" fill="#F59E0B"/>
             <g class="a-bob">
-              <g fill="#EB365C"><rect x="76" y="50" width="26" height="16" rx="2"/><rect x="104" y="50" width="26" height="16" rx="2" fill="#C82246"/><rect x="132" y="50" width="26" height="16" rx="2" fill="#232326"/>
-              <rect x="90" y="32" width="26" height="16" rx="2" fill="#232326"/><rect x="118" y="32" width="26" height="16" rx="2"/></g>
-              <rect x="160" y="34" width="20" height="32" rx="2" fill="#fff"/><rect x="164" y="40" width="12" height="6" rx="1.5" fill="#D5D7DE"/>
-              <path d="M56 68h148l-16 26H74z" fill="#232326"/>
-              <rect x="70" y="76" width="120" height="3" fill="#EB365C"/>
+              <g fill="#D62848"><rect x="76" y="50" width="26" height="16" rx="2"/><rect x="104" y="50" width="26" height="16" rx="2" fill="#B31E3A"/><rect x="132" y="50" width="26" height="16" rx="2" fill="#141418"/>
+              <rect x="90" y="32" width="26" height="16" rx="2" fill="#141418"/><rect x="118" y="32" width="26" height="16" rx="2"/></g>
+              <rect x="160" y="34" width="20" height="32" rx="2" fill="#F8F8FA"/><rect x="164" y="40" width="12" height="6" rx="1.5" fill="#D5D5DE"/>
+              <path d="M56 68h148l-16 26H74z" fill="#141418"/>
+              <rect x="70" y="76" width="120" height="3" fill="#D62848"/>
             </g>
             <g class="a-wave" fill="none" stroke-linecap="round">
-              <path d="M0 98q10-7 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" stroke="#EB365C" stroke-width="3"/>
-              <path d="M-20 110q10-7 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" stroke="#232326" stroke-width="2.6" opacity=".35"/>
+              <path d="M0 98q10-7 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" stroke="#D62848" stroke-width="3"/>
+              <path d="M-20 110q10-7 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" stroke="#141418" stroke-width="2.6" opacity=".32"/>
             </g>
           </svg>
         </div>
@@ -540,13 +603,13 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.65);padding:72px 0 44p
           <svg viewBox="0 0 220 140">
             <g class="a-drift"><g fill="#fff"><ellipse cx="150" cy="26" rx="22" ry="11"/><ellipse cx="168" cy="20" rx="16" ry="12"/><ellipse cx="182" cy="27" rx="14" ry="9"/></g>
             <path d="M166 34l-6 12h8l-5 12" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
-            <line x1="26" y1="118" x2="196" y2="118" stroke="#D5D7DE" stroke-width="3" stroke-linecap="round"/>
-            <line x1="26" y1="40" x2="26" y2="118" stroke="#D5D7DE" stroke-width="3" stroke-linecap="round"/>
-            <line x1="26" y1="62" x2="196" y2="62" stroke="#C82246" stroke-width="2" stroke-dasharray="5 5"/>
-            <path class="a-line" pathLength="1" d="M28 108 L52 100 L70 104 L92 88 L112 92 L132 70 L150 56 L172 48" fill="none" stroke="#EB365C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="141" cy="62" r="9" fill="none" stroke="#EB365C" stroke-width="2" class="a-pulse"/>
-            <circle cx="141" cy="62" r="5" fill="#EB365C"/>
-            <g class="a-bob"><circle cx="186" cy="92" r="14" fill="#232326"/><path d="M179 92l5 5 9-10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <line x1="26" y1="118" x2="196" y2="118" stroke="#D5D5DE" stroke-width="3" stroke-linecap="round"/>
+            <line x1="26" y1="40" x2="26" y2="118" stroke="#D5D5DE" stroke-width="3" stroke-linecap="round"/>
+            <line x1="26" y1="62" x2="196" y2="62" stroke="#B31E3A" stroke-width="2" stroke-dasharray="5 5"/>
+            <path class="a-line" pathLength="1" d="M28 108 L52 100 L70 104 L92 88 L112 92 L132 70 L150 56 L172 48" fill="none" stroke="#D62848" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="141" cy="62" r="9" fill="none" stroke="#D62848" stroke-width="2" class="a-pulse"/>
+            <circle cx="141" cy="62" r="5" fill="#D62848"/>
+            <g class="a-bob"><circle cx="186" cy="92" r="14" fill="#141418"/><path d="M179 92l5 5 9-10" fill="none" stroke="#F8F8FA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
           </svg>
         </div>
         <div class="txt"><h3 data-i18n="c6t">Parametriche</h3><p data-i18n="c6d">Pioggia, vento, grandine, caldo: se l'indice supera la soglia concordata, l'indennizzo parte. Senza perizia, in pochi giorni.</p></div>
@@ -618,10 +681,19 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.65);padding:72px 0 44p
   <div class="wrap">
     <div class="careers-card rv">
       <div>
+        <div class="careers-card-head" aria-hidden="true">
+          <!-- Official SVG Primary Surface (#D62848 bg -> #F8F8FA strokes) -->
+          <svg viewBox="0 0 120 120" width="120" height="120">
+            <path d="M 13 14.5 L 13 105.5" fill="none" stroke="#F8F8FA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 107 14.5 L 107 105.5" fill="none" stroke="#F8F8FA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 34 18.5 L 60 50.5 L 86 18.5" fill="none" stroke="#F8F8FA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 34 69.5 L 60 101.5 L 86 69.5" fill="none" stroke="#F8F8FA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
         <h2 data-i18n="j_h2">Costruisci con noi una MGA da zero.</h2>
         <p class="intro" data-i18n="j_p">Cerchiamo underwriter, operations e ingegneri AI che vogliono riscrivere il modo in cui si assicurano le imprese. A Milano.</p>
       </div>
-      <a class="btn dark" href="mailto:careers@naiama-assicurazioni.it?subject=Candidatura%20Naiama%20Assicurazioni" data-i18n="j_cta">Candidati</a>
+      <a class="btn dark" href="mailto:careers@naiama-assicurazioni.it?subject=Candidatura%20NAIAMA" data-i18n="j_cta">Candidati</a>
     </div>
   </div>
 </section>
@@ -632,20 +704,26 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.65);padding:72px 0 44p
   <div class="wrap">
     <div class="foot">
       <div>
-        <svg class="foot-logo" viewBox="0 0 260 56" fill="none" aria-label="Naiama Assicurazioni">
-          <defs>
-            <linearGradient id="ft-g-dark" x1="22" y1="8" x2="22" y2="48" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#EB365C"/><stop offset="1" stop-color="#FFFFFF"/>
-            </linearGradient>
-          </defs>
-          <line x1="9" y1="10" x2="9" y2="46" stroke="url(#ft-g-dark)" stroke-width="3.2" stroke-linecap="round"/>
-          <line x1="35" y1="10" x2="35" y2="46" stroke="url(#ft-g-dark)" stroke-width="3.2" stroke-linecap="round"/>
-          <polyline points="14.5,14 22,23.5 29.5,14" stroke="url(#ft-g-dark)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <polyline points="14.5,26 22,35.5 29.5,26" stroke="url(#ft-g-dark)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="52" y="29" fill="#FFFFFF" font-family="Cormorant Garamond, Georgia, serif" font-size="23" font-weight="700" letter-spacing="5.5">NAIAMA</text>
-          <text x="53" y="43" fill="#B8B8C0" font-family="Sora, sans-serif" font-size="8.5" font-weight="500" letter-spacing="3.6">ASSICURAZIONI</text>
-        </svg>
-        <p style="margin-top:14px" data-i18n="f_city">Milano</p>
+        <div class="brand-lockup-h">
+          <span class="brand-mark-box" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="120" height="120">
+              <defs>
+                <linearGradient id="ft-dark" gradientUnits="userSpaceOnUse" x1="60" y1="14" x2="60" y2="106">
+                  <stop offset="0%" stop-color="#D62848"/><stop offset="8%" stop-color="#D62848"/><stop offset="100%" stop-color="#F8F8FA"/>
+                </linearGradient>
+              </defs>
+              <path d="M 13 14.5 L 13 105.5" fill="none" stroke="url(#ft-dark)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 107 14.5 L 107 105.5" fill="none" stroke="url(#ft-dark)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 34 18.5 L 60 50.5 L 86 18.5" fill="none" stroke="url(#ft-dark)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 34 69.5 L 60 101.5 L 86 69.5" fill="none" stroke="url(#ft-dark)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-wording">
+            <span class="brand-wordmark">NAIAMA</span>
+            <span class="brand-subtitle">ASSICURAZIONI</span>
+          </span>
+        </div>
+        <p style="margin-top:16px" data-i18n="f_city">Milano</p>
       </div>
       <div>
         <strong data-i18n="f_b">Broker e partner</strong>
@@ -656,7 +734,7 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.65);padding:72px 0 44p
         <a href="mailto:careers@naiama-assicurazioni.it">careers@naiama-assicurazioni.it</a>
       </div>
     </div>
-    <p class="legal" data-i18n="legal">Naiama Assicurazioni è un progetto in fase di costituzione e non svolge attualmente attività di intermediazione assicurativa. I contenuti di questo sito non costituiscono offerta di prodotti assicurativi. © 2026 Naiama Assicurazioni.</p>
+    <p class="legal" data-i18n="legal">NAIAMA Assicurazioni è un progetto in fase di costituzione e non svolge attualmente attività di intermediazione assicurativa. I contenuti di questo sito non costituiscono offerta di prodotti assicurativi. © 2026 NAIAMA Assicurazioni.</p>
   </div>
 </footer>
 
@@ -668,13 +746,13 @@ const EN = {
   nav1:"For brokers", nav2:"Coverage", nav3:"How it works", nav4:"Intelligence",
   eyebrow:"Agentic MGA · Milan",
   h1:'<span class="ln"><span>Commercial</span></span><span class="ln"><span>insurance at the speed</span></span><span class="ln"><span>of software.</span></span>',
-  lede:"Naiama Assicurazioni is a broker-first MGA for commercial risks in Italy. Our AI agents read, analyse and price. Our underwriters decide. You close faster.",
+  lede:"NAIAMA Assicurazioni is a broker-first MGA for commercial risks in Italy. Our AI agents read, analyse and price. Our underwriters decide. You close faster.",
   cta1:"Become a broker partner", cta2:"See how it works",
   status:"Being built in Milan. Live from 2027.",
   em_l:"Commercial Lines · Italy", em_r:"6 Lines · Certain SLA",
   k1:"For brokers", b_h2:"Built for brokers.",
-  b_intro:"Re-keying the same data three times, quotes that land whenever, nobody to call. We know the drill. Naiama exists to get rid of it.",
-  sw1:"Today", sw2:"With Naiama",
+  b_intro:"Re-keying the same data three times, quotes that land whenever, nobody to call. We know the drill. NAIAMA exists to get rid of it.",
+  sw1:"Today", sw2:"With NAIAMA",
   r1t:"You re-key client data into every carrier's questionnaire.", r1c:"Send us the documents you already have. We extract the data.",
   r2t:"You wait for a quote with no idea when it'll land.", r2c:"You know upfront when the answer is due. And it lands.",
   r3t:"You chase the underwriter across emails and calls.", r3c:"You get a dedicated underwriter. Who calls you.",
@@ -713,11 +791,11 @@ const EN = {
   j_p:"We're looking for underwriters, operations people and AI engineers who want to rewrite how businesses get insured. In Milan.",
   j_cta:"Apply",
   f_city:"Milan", f_b:"Brokers and partners", f_c:"Careers",
-  legal:"Naiama Assicurazioni is a project in formation and does not currently carry out insurance distribution. Nothing on this site constitutes an offer of insurance products. © 2026 Naiama Assicurazioni."
+  legal:"NAIAMA Assicurazioni is a project in formation and does not currently carry out insurance distribution. Nothing on this site constitutes an offer of insurance products. © 2026 NAIAMA Assicurazioni."
 };
 const META = {
-  it:{title:"Naiama Assicurazioni | L'assicurazione d'impresa, alla velocità del software"},
-  en:{title:"Naiama Assicurazioni | Commercial insurance at the speed of software"}
+  it:{title:"NAIAMA Assicurazioni | L'assicurazione d'impresa, alla velocità del software"},
+  en:{title:"NAIAMA Assicurazioni | Commercial insurance at the speed of software"}
 };
 const IT = {};
 document.querySelectorAll('[data-i18n]').forEach(el=>{IT[el.dataset.i18n]=el.innerHTML});
