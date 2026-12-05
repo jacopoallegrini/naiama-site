@@ -14,7 +14,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-/* Official Brand Font: GEVORA */
 @font-face{
   font-family:'GEVORA Custom';
   src:url('assets/fonts/GEVORA.woff2') format('woff2'),
@@ -36,9 +35,6 @@
   --brand-slate:#5C5C66;
   --brand-line:#E4E4EB;
   --brand-soft:#FBE9ED;
-  --brand-gradient-light:linear-gradient(180deg,#D62848 0%,#D62848 8%,#141418 100%);
-  --brand-gradient-primary:linear-gradient(180deg,#F8F8FA 0%,#F8F8FA 8%,#141418 100%);
-  --brand-gradient-dark:linear-gradient(180deg,#D62848 0%,#D62848 8%,#F8F8FA 100%);
   --brand-font-wordmark:'GEVORA Custom','Avenir Next',sans-serif;
   --brand-font-subtitle:'GEVORA Custom','Avenir Next',sans-serif;
   --brand-weight-wordmark:500;
@@ -53,10 +49,14 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--brand-light);color:var(--brand-dark);font-family:'GEVORA Custom','Avenir Next',system-ui,-apple-system,sans-serif;font-size:16.5px;line-height:1.6;letter-spacing:0.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a,button{font-family:inherit}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--brand-primary);outline-offset:3px;border-radius:6px}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 img,svg{display:block}
+
+/* ---------- Scroll Progress Hairline ---------- */
+#scroll-bar{position:fixed;top:0;left:0;height:2.5px;width:0;background:var(--brand-primary);z-index:40;transition:width .08s linear;pointer-events:none}
 
 /* ---------- Official Brand Lockups ---------- */
 .brand-lockup-h{display:inline-flex;align-items:center;gap:14px;text-decoration:none;flex-shrink:0}
@@ -67,37 +67,22 @@ header.scrolled .brand-mark-box .m-dark{opacity:0}
 header.scrolled .brand-mark-box .m-light{opacity:1}
 
 .brand-wording{display:flex;flex-direction:column;line-height:1.05}
-.brand-wordmark{
-  font-family:var(--brand-font-wordmark);
-  font-weight:var(--brand-weight-wordmark);
-  letter-spacing:var(--brand-tracking-wordmark);
-  text-transform:uppercase;
-  font-size:19px;
-  color:var(--brand-light);
-  transition:color .3s;
-}
-.brand-subtitle{
-  margin-top:3px;
-  font-family:var(--brand-font-subtitle);
-  font-weight:var(--brand-weight-subtitle);
-  letter-spacing:var(--brand-tracking-subtitle);
-  text-transform:uppercase;
-  font-size:8.5px;
-  color:rgba(248,248,250,.8);
-  transition:color .3s;
-}
+.brand-wordmark{font-family:var(--brand-font-wordmark);font-weight:var(--brand-weight-wordmark);letter-spacing:var(--brand-tracking-wordmark);text-transform:uppercase;font-size:19px;color:var(--brand-light);transition:color .3s}
+.brand-subtitle{margin-top:3px;font-family:var(--brand-font-subtitle);font-weight:var(--brand-weight-subtitle);letter-spacing:var(--brand-tracking-subtitle);text-transform:uppercase;font-size:8.5px;color:rgba(248,248,250,.8);transition:color .3s}
 header.scrolled .brand-wordmark{color:var(--brand-dark)}
 header.scrolled .brand-subtitle{color:rgba(20,20,24,.82)}
 
 /* ---------- header ---------- */
-header{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+header{position:fixed;inset:0 0 auto 0;z-index:30;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
 header.scrolled{background:rgba(248,248,250,.92);backdrop-filter:blur(16px);border-color:var(--brand-line)}
 .topbar{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
 .nav{display:flex;align-items:center;gap:26px}
-.nav a{text-decoration:none;font-size:14.5px;font-weight:500;color:rgba(248,248,250,.78);transition:color .2s}
-.nav a:hover{color:var(--brand-light)}
+.nav a{position:relative;text-decoration:none;font-size:14.5px;font-weight:500;color:rgba(248,248,250,.76);transition:color .2s;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--brand-primary);transform:scaleX(0);transform-origin:left;transition:transform .28s var(--ease)}
+.nav a:hover,.nav a[aria-current="true"]{color:var(--brand-light)}
+.nav a[aria-current="true"]::after{transform:scaleX(1)}
 header.scrolled .nav a{color:var(--brand-slate)}
-header.scrolled .nav a:hover{color:var(--brand-dark)}
+header.scrolled .nav a:hover,header.scrolled .nav a[aria-current="true"]{color:var(--brand-dark)}
 .lang{display:inline-flex;border:1px solid rgba(248,248,250,.22);border-radius:999px;padding:3px}
 header.scrolled .lang{border-color:var(--brand-line)}
 .lang button{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;color:rgba(248,248,250,.75);transition:background .2s,color .2s}
@@ -112,55 +97,45 @@ header.scrolled .lang button{color:var(--brand-slate)}
 @keyframes glow{to{transform:translate(-36px,26px) scale(1.06)}}
 .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
 .eyebrow{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-primary)}
-h1{margin-top:20px;font-size:clamp(40px,5.6vw,72px);line-height:1.05;letter-spacing:-0.01em;font-weight:600;max-width:13ch}
+h1{margin-top:20px;font-size:clamp(40px,5.5vw,70px);line-height:1.05;letter-spacing:-0.01em;font-weight:600;max-width:13ch}
 h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 h1 .ln>span{display:block}
-.hero .lede{margin-top:26px;font-size:19px;line-height:1.55;color:rgba(248,248,250,.76);max-width:46ch}
+.hero .lede{margin-top:26px;font-size:18.5px;line-height:1.58;color:rgba(248,248,250,.76);max-width:46ch}
 .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15.5px;transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s,box-shadow .25s}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15.5px;border:none;cursor:pointer;transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s,box-shadow .25s}
+.btn .arr{display:inline-block;transition:transform .25s var(--ease)}
 .btn:hover{transform:translateY(-2px)}
+.btn:hover .arr{transform:translateX(3px)}
 .btn.primary{background:var(--brand-primary);color:var(--brand-light);box-shadow:0 12px 28px -10px rgba(214,40,72,.55)}
 .btn.primary:hover{background:var(--brand-primary-deep);box-shadow:0 16px 32px -10px rgba(214,40,72,.65)}
-.btn.line{border:1px solid rgba(248,248,250,.28);color:var(--brand-light)}
+.btn.line{border:1px solid rgba(248,248,250,.28);color:var(--brand-light);background:transparent}
 .btn.line:hover{border-color:var(--brand-light);background:rgba(248,248,250,.06)}
 .btn.dark{background:var(--brand-dark);color:var(--brand-light)}
 .btn.dark:hover{background:#09090B}
 .status{margin-top:28px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:rgba(248,248,250,.54)}
 
-/* Hero Official Vertical Lockup Card */
-.emblem-stage{width:100%;max-width:420px;justify-self:end;position:relative}
-.emblem-card{position:relative;border-radius:32px;background:linear-gradient(155deg,rgba(248,248,250,.045),rgba(248,248,250,.015));border:1px solid rgba(248,248,250,.10);padding:48px 36px 32px;box-shadow:0 40px 80px -36px rgba(0,0,0,.7);backdrop-filter:blur(10px);text-align:center}
+/* Hero Official Vertical Lockup Card with subtle pointer spotlight */
+.emblem-stage{width:100%;max-width:420px;justify-self:end;position:relative;perspective:900px}
+.emblem-card{
+  --mx:50%;--my:50%;
+  position:relative;border-radius:32px;
+  background:radial-gradient(280px circle at var(--mx) var(--my),rgba(214,40,72,.14),transparent 70%),linear-gradient(155deg,rgba(248,248,250,.05),rgba(248,248,250,.015));
+  border:1px solid rgba(248,248,250,.11);
+  padding:48px 36px 32px;
+  box-shadow:0 40px 80px -36px rgba(0,0,0,.7);
+  backdrop-filter:blur(10px);
+  text-align:center;
+  transition:transform .35s var(--ease),border-color .35s;
+}
+.emblem-card:hover{border-color:rgba(214,40,72,.35)}
 .lockup-vertical{display:flex;flex-direction:column;align-items:center;gap:26px}
 .lockup-vertical svg{width:128px;height:128px}
 .chiusa-top{transform-box:fill-box;transform-origin:center;animation:chiusa-top 4.8s cubic-bezier(.45,0,.55,1) infinite}
 .chiusa-bot{transform-box:fill-box;transform-origin:center;animation:chiusa-bot 4.8s cubic-bezier(.45,0,.55,1) infinite}
-@keyframes chiusa-top{
-  0%,100%{transform:translateY(0) scaleX(1)}
-  50%{transform:translateY(4px) scaleX(.95)}
-}
-@keyframes chiusa-bot{
-  0%,100%{transform:translateY(0) scaleX(1)}
-  50%{transform:translateY(-4px) scaleX(1.04)}
-}
-.lockup-vertical .v-wordmark{
-  font-family:var(--brand-font-wordmark);
-  font-weight:var(--brand-weight-wordmark);
-  letter-spacing:var(--brand-tracking-wordmark);
-  text-transform:uppercase;
-  font-size:28px;
-  color:var(--brand-light);
-  line-height:1;
-}
-.lockup-vertical .v-subtitle{
-  margin-top:8px;
-  font-family:var(--brand-font-subtitle);
-  font-weight:var(--brand-weight-subtitle);
-  letter-spacing:var(--brand-tracking-subtitle);
-  text-transform:uppercase;
-  font-size:11.5px;
-  color:rgba(248,248,250,.80);
-  line-height:1;
-}
+@keyframes chiusa-top{0%,100%{transform:translateY(0) scaleX(1)}50%{transform:translateY(4px) scaleX(.95)}}
+@keyframes chiusa-bot{0%,100%{transform:translateY(0) scaleX(1)}50%{transform:translateY(-4px) scaleX(1.04)}}
+.lockup-vertical .v-wordmark{font-family:var(--brand-font-wordmark);font-weight:var(--brand-weight-wordmark);letter-spacing:var(--brand-tracking-wordmark);text-transform:uppercase;font-size:28px;color:var(--brand-light);line-height:1}
+.lockup-vertical .v-subtitle{margin-top:8px;font-family:var(--brand-font-subtitle);font-weight:var(--brand-weight-subtitle);letter-spacing:var(--brand-tracking-subtitle);text-transform:uppercase;font-size:11.5px;color:rgba(248,248,250,.80);line-height:1}
 .emblem-meta{margin-top:34px;padding-top:18px;border-top:1px solid rgba(248,248,250,.1);display:flex;justify-content:space-between;align-items:center;font-family:"IBM Plex Mono",monospace;font-size:12px;color:rgba(248,248,250,.62)}
 .emblem-meta strong{color:var(--brand-light);font-weight:600}
 
@@ -180,17 +155,24 @@ h2{margin-top:12px;font-size:clamp(32px,4.2vw,52px);line-height:1.08;letter-spac
 .switch .knob{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--brand-dark);transition:transform .45s var(--ease),width .45s var(--ease),background .45s}
 .compare[data-state="naiama"] .knob{background:linear-gradient(100deg,var(--brand-primary),var(--brand-primary-deep))}
 .rows{list-style:none;margin-top:24px;display:grid;gap:12px}
-.rows li{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:18px;background:var(--brand-white);border:1px solid var(--brand-line);border-radius:18px;padding:20px 22px}
+.rows li{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:18px;background:var(--brand-white);border:1px solid var(--brand-line);border-radius:18px;padding:20px 22px;transition:border-color .35s}
+.compare[data-state="naiama"] .rows li{border-color:rgba(214,40,72,.22)}
 .rows .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--brand-light);color:var(--brand-slate);transition:background .45s,color .45s}
 .compare[data-state="naiama"] .rows .ic{background:var(--brand-soft);color:var(--brand-primary)}
 .rows .ic svg{width:22px;height:22px}
 .flip{display:grid}
-.flip>span{grid-area:1/1;font-size:17.5px;transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.flip>span{grid-area:1/1;font-size:17px;transition:opacity .4s var(--ease),transform .4s var(--ease)}
 .flip .c{opacity:0;transform:translateY(10px);font-weight:600;color:var(--brand-dark)}
 .compare[data-state="naiama"] .flip .t{opacity:0;transform:translateY(-10px)}
 .compare[data-state="naiama"] .flip .c{opacity:1;transform:none}
 .rows li:nth-child(2) .flip>span{transition-delay:.06s}
 .rows li:nth-child(3) .flip>span{transition-delay:.12s}
+
+.delta-pill{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--brand-light);color:var(--brand-slate);white-space:nowrap;transition:background .4s,color .4s}
+.compare[data-state="naiama"] .delta-pill{background:var(--brand-soft);color:var(--brand-primary)}
+.delta-pill .d-c{display:none}
+.compare[data-state="naiama"] .delta-pill .d-t{display:none}
+.compare[data-state="naiama"] .delta-pill .d-c{display:inline}
 
 .benefits{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .benefit{padding:28px 24px 30px;border-radius:24px;background:var(--brand-dark);color:var(--brand-light);position:relative;overflow:hidden;transition:transform .35s var(--ease)}
@@ -198,18 +180,22 @@ h2{margin-top:12px;font-size:clamp(32px,4.2vw,52px);line-height:1.08;letter-spac
 .benefit::after{content:"";position:absolute;inset:auto -40% -60% auto;width:220px;height:220px;background:radial-gradient(closest-side,rgba(214,40,72,.38),transparent);transition:transform .6s var(--ease)}
 .benefit:hover::after{transform:translate(-26px,-26px)}
 .benefit svg{width:34px;height:34px}
-.benefit h3{margin-top:32px;font-size:21px;line-height:1.2;letter-spacing:-0.02em;font-weight:600}
-.benefit p{margin-top:12px;color:rgba(248,248,250,.7);font-size:15.5px}
+.benefit h3{margin-top:32px;font-size:20.5px;line-height:1.2;letter-spacing:-0.01em;font-weight:600}
+.benefit p{margin-top:12px;color:rgba(248,248,250,.7);font-size:15px}
 
-/* ---------- coverage ---------- */
+/* ---------- coverage (interactive cards) ---------- */
 .cov-grid{margin-top:60px;display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
-.cov{grid-column:span 2;background:var(--brand-white);border:1px solid var(--brand-line);border-radius:26px;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s}
-.cov:hover{transform:translateY(-4px);box-shadow:0 24px 48px -24px rgba(20,20,24,.18);border-color:rgba(214,40,72,.35)}
+.cov{grid-column:span 2;background:var(--brand-white);border:1px solid var(--brand-line);border-radius:26px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s}
+.cov:hover{transform:translateY(-5px);box-shadow:0 24px 48px -24px rgba(20,20,24,.18);border-color:rgba(214,40,72,.45)}
+.cov:focus-visible{outline:2px solid var(--brand-primary);outline-offset:3px}
 .art{aspect-ratio:16/10;background:linear-gradient(160deg,#F8F8FA,#FBE9ED);display:grid;place-items:center;overflow:hidden}
-.art svg{width:78%;height:auto;overflow:visible}
-.cov .txt{padding:24px 26px 28px}
-.cov h3{font-size:21px;letter-spacing:-0.02em;font-weight:600}
-.cov p{margin-top:8px;color:var(--brand-slate);font-size:15.5px}
+.art svg{width:78%;height:auto;overflow:visible;transition:transform .5s var(--ease)}
+.cov:hover .art svg{transform:scale(1.03)}
+.cov .txt{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+.cov h3{font-size:20.5px;letter-spacing:-0.01em;font-weight:600}
+.cov p{margin-top:8px;color:var(--brand-slate);font-size:15px;flex:1}
+.cov-more{margin-top:18px;display:inline-flex;align-items:center;gap:6px;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;color:var(--brand-primary);opacity:.85;transition:opacity .25s,gap .25s}
+.cov:hover .cov-more{opacity:1;gap:10px}
 
 /* illustration motion */
 @media (prefers-reduced-motion:no-preference){
@@ -237,10 +223,10 @@ h2{margin-top:12px;font-size:clamp(32px,4.2vw,52px);line-height:1.08;letter-spac
 #intelligence{background:var(--brand-white)}
 .intel{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .pillars{margin-top:40px;display:grid;gap:28px}
-.pillar h3{font-size:21px;font-weight:700;letter-spacing:-0.02em;display:flex;align-items:center;gap:12px}
+.pillar h3{font-size:20.5px;font-weight:700;letter-spacing:-0.01em;display:flex;align-items:center;gap:12px}
 .pillar h3 i{width:10px;height:10px;border-radius:3px;background:var(--brand-primary)}
 .pillar ul{list-style:none;margin-top:12px;display:grid;gap:8px}
-.pillar li{color:var(--brand-slate);padding-left:22px;position:relative;font-size:15.5px}
+.pillar li{color:var(--brand-slate);padding-left:22px;position:relative;font-size:15px}
 .pillar li::before{content:"";position:absolute;left:0;top:.68em;width:10px;height:2px;border-radius:2px;background:var(--brand-primary);opacity:.45}
 
 .brief{background:var(--brand-dark);color:var(--brand-light);border-radius:28px;padding:30px;box-shadow:0 40px 80px -40px rgba(20,20,24,.55);position:relative;overflow:hidden}
@@ -248,20 +234,24 @@ h2{margin-top:12px;font-size:clamp(32px,4.2vw,52px);line-height:1.08;letter-spac
 .brief-top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative}
 .brief-top strong{font-size:17px;font-weight:700}
 .tag{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(214,40,72,.18);color:#FF94A8;border:1px solid rgba(214,40,72,.32)}
-.brief-sub{margin-top:6px;font-size:14px;color:rgba(248,248,250,.58);position:relative}
-.meters{margin-top:24px;display:grid;gap:14px;position:relative}
+.brief-tabs{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;position:relative}
+.brief-tabs button{all:unset;cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(248,248,250,.06);color:rgba(248,248,250,.65);border:1px solid rgba(248,248,250,.08);transition:background .25s,color .25s,border-color .25s}
+.brief-tabs button:hover{color:var(--brand-light);background:rgba(248,248,250,.11)}
+.brief-tabs button[aria-selected="true"]{background:var(--brand-primary);color:var(--brand-light);border-color:var(--brand-primary)}
+.brief-sub{margin-top:14px;font-size:14px;color:rgba(248,248,250,.62);position:relative;min-height:22px}
+.meters{margin-top:22px;display:grid;gap:14px;position:relative}
 .meter{display:grid;grid-template-columns:110px 1fr 64px;align-items:center;gap:12px;font-size:14px}
 .meter span:first-child{color:rgba(248,248,250,.78)}
 .bar{height:8px;border-radius:999px;background:rgba(248,248,250,.1);overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--brand-primary),#FF708A);transition:width 1.4s var(--ease)}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--brand-primary),#FF708A);transition:width 1s var(--ease)}
 .brief.in .bar i{width:var(--w)}
 .meter b{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600}
 .cards{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
 .mini{background:rgba(248,248,250,.05);border:1px solid rgba(248,248,250,.09);border-radius:16px;padding:14px 16px;opacity:0;transform:translateY(10px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .brief.in .mini{opacity:1;transform:none}
-.brief.in .mini:nth-child(2){transition-delay:.15s}
-.brief.in .mini:nth-child(3){transition-delay:.3s}
-.brief.in .mini:nth-child(4){transition-delay:.45s}
+.brief.in .mini:nth-child(2){transition-delay:.12s}
+.brief.in .mini:nth-child(3){transition-delay:.24s}
+.brief.in .mini:nth-child(4){transition-delay:.36s}
 .mini small{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:rgba(248,248,250,.5)}
 .mini p{margin-top:5px;font-size:14px;font-weight:600;line-height:1.35}
 .mini.warn p{color:#FBBF24}
@@ -280,10 +270,10 @@ h2{margin-top:12px;font-size:clamp(32px,4.2vw,52px);line-height:1.08;letter-spac
 .steps.in li .dot{background:var(--brand-primary);color:var(--brand-light);border-color:var(--brand-primary)}
 .steps.in li:nth-child(3) .dot{transition-delay:.5s}
 .steps.in li:nth-child(4) .dot{transition-delay:1s}
-.steps h3{margin-top:28px;font-size:23px;letter-spacing:-0.02em;font-weight:600}
-.steps p{margin-top:10px;color:rgba(248,248,250,.68);max-width:32ch;font-size:15.5px}
+.steps h3{margin-top:28px;font-size:22px;letter-spacing:-0.01em;font-weight:600}
+.steps p{margin-top:10px;color:rgba(248,248,250,.68);max-width:32ch;font-size:15px}
 
-/* ---------- careers (Official Primary #D62848 Surface — #F8F8FA text, zero #D62848 strokes) ---------- */
+/* ---------- careers (Official Primary #D62848 Surface) ---------- */
 .careers-card{border-radius:32px;padding:64px;background:var(--brand-primary);color:var(--brand-light);display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;box-shadow:0 32px 64px -28px rgba(214,40,72,.45)}
 .careers-card-head{display:flex;align-items:center;gap:18px;margin-bottom:18px}
 .careers-card-head svg{width:40px;height:40px;flex-shrink:0}
@@ -297,6 +287,31 @@ footer{background:var(--brand-dark);color:rgba(248,248,250,.65);padding:72px 0 4
 .foot a{text-decoration:none}
 .foot a:hover{color:var(--brand-light);text-decoration:underline}
 .legal{margin-top:56px;padding-top:22px;border-top:1px solid rgba(248,248,250,.1);font-size:13px;max-width:84ch;color:rgba(248,248,250,.45)}
+
+/* ---------- Modals (<dialog>) ---------- */
+dialog.modal{margin:auto;border:none;border-radius:28px;padding:0;width:min(560px,92vw);background:var(--brand-white);color:var(--brand-dark);box-shadow:0 40px 100px -20px rgba(20,20,24,.45);overflow:hidden}
+dialog.modal::backdrop{background:rgba(20,20,24,.64);backdrop-filter:blur(6px)}
+.modal-head{padding:26px 28px 18px;border-bottom:1px solid var(--brand-line);display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.modal-head .kicker{font-size:11.5px}
+.modal-head h3{margin-top:4px;font-size:24px;font-weight:600;letter-spacing:-0.01em}
+.modal-close{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--brand-light);color:var(--brand-dark);font-size:18px;flex-shrink:0;transition:background .2s}
+.modal-close:hover{background:var(--brand-soft);color:var(--brand-primary)}
+.modal-body{padding:24px 28px 28px}
+.modal-list{list-style:none;display:grid;gap:10px;margin-top:10px}
+.modal-list li{padding-left:20px;position:relative;color:var(--brand-slate);font-size:15px}
+.modal-list li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--brand-primary)}
+.modal-meta{margin-top:20px;padding:16px 18px;border-radius:16px;background:var(--brand-light);display:grid;gap:6px}
+.modal-meta small{font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;color:var(--brand-slate)}
+.modal-meta strong{font-size:15px;color:var(--brand-dark)}
+.modal-foot{margin-top:24px;display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+
+/* Broker Partner Form */
+.form-grid{display:grid;gap:14px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--brand-dark)}
+.field input,.field select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--brand-line);background:var(--brand-light);color:var(--brand-dark);font-family:inherit;font-size:15px;transition:border-color .2s,background .2s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand-primary);background:var(--brand-white)}
+.form-ok{padding:20px;border-radius:18px;background:var(--brand-soft);color:var(--brand-dark);border:1px solid rgba(214,40,72,.25)}
+.form-ok strong{display:block;color:var(--brand-primary);font-size:17px;margin-bottom:6px}
 
 /* ---------- reveal ---------- */
 @media (prefers-reduced-motion:no-preference){
@@ -351,7 +366,8 @@ footer{background:var(--brand-dark);color:rgba(248,248,250,.65);padding:72px 0 4
   .benefits{grid-template-columns:1fr}
   .cov-grid{grid-template-columns:1fr}
   .compare{padding:16px;border-radius:22px}
-  .rows li{grid-template-columns:36px 1fr;gap:14px;padding:16px}
+  .rows li{grid-template-columns:36px 1fr;gap:12px;padding:16px}
+  .delta-pill{grid-column:2;justify-self:start}
   .rows .ic{width:36px;height:36px}
   .flip>span{font-size:15.5px}
   .meter{grid-template-columns:86px 1fr 50px}
@@ -362,11 +378,12 @@ footer{background:var(--brand-dark);color:rgba(248,248,250,.65);padding:72px 0 4
 </head>
 <body>
 
+<div id="scroll-bar" aria-hidden="true"></div>
+
 <header id="hdr">
   <div class="wrap topbar">
     <a href="#top" class="brand-lockup-h" aria-label="NAIAMA Assicurazioni">
       <span class="brand-mark-box" aria-hidden="true">
-        <!-- Official SVG Dark Surface -->
         <svg class="m-dark" viewBox="0 0 120 120" width="120" height="120">
           <defs>
             <linearGradient id="hdr-dark" gradientUnits="userSpaceOnUse" x1="60" y1="14" x2="60" y2="106">
@@ -378,7 +395,6 @@ footer{background:var(--brand-dark);color:rgba(248,248,250,.65);padding:72px 0 4
           <path d="M 34 18.5 L 60 50.5 L 86 18.5" fill="none" stroke="url(#hdr-dark)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M 34 69.5 L 60 101.5 L 86 69.5" fill="none" stroke="url(#hdr-dark)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <!-- Official SVG Light Surface -->
         <svg class="m-light" viewBox="0 0 120 120" width="120" height="120">
           <defs>
             <linearGradient id="hdr-light" gradientUnits="userSpaceOnUse" x1="60" y1="14" x2="60" y2="106">
@@ -398,10 +414,10 @@ footer{background:var(--brand-dark);color:rgba(248,248,250,.65);padding:72px 0 4
     </a>
 
     <nav class="nav" aria-label="Principale">
-      <a href="#broker" data-i18n="nav1">Per i broker</a>
-      <a href="#coperture" class="hide-sm" data-i18n="nav2">Coperture</a>
-      <a href="#intelligence" class="hide-sm" data-i18n="nav4">Intelligence</a>
-      <a href="#come-funziona" class="hide-sm" data-i18n="nav3">Come funziona</a>
+      <a href="#broker" data-sec="broker" data-i18n="nav1">Per i broker</a>
+      <a href="#coperture" data-sec="coperture" class="hide-sm" data-i18n="nav2">Coperture</a>
+      <a href="#intelligence" data-sec="intelligence" class="hide-sm" data-i18n="nav4">Intelligence</a>
+      <a href="#come-funziona" data-sec="come-funziona" class="hide-sm" data-i18n="nav3">Come funziona</a>
       <div class="lang" role="group" aria-label="Lingua / Language">
         <button type="button" data-lang="it" aria-pressed="true">IT</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -419,14 +435,14 @@ footer{background:var(--brand-dark);color:rgba(248,248,250,.65);padding:72px 0 4
       <h1 data-i18n="h1"><span class="ln"><span>L'assicurazione</span></span><span class="ln"><span>d'impresa, alla velocità</span></span><span class="ln"><span>del software.</span></span></h1>
       <p class="lede fade" data-i18n="lede">NAIAMA Assicurazioni è la MGA per i rischi commercial che lavora con i broker. I nostri agenti AI leggono, analizzano e quotano. I nostri underwriter decidono. Tu chiudi prima.</p>
       <div class="ctas fade">
-        <a class="btn primary" href="mailto:broker@naiama-assicurazioni.it?subject=Broker%20partner%20NAIAMA" data-i18n="cta1">Diventa broker partner</a>
+        <button type="button" class="btn primary" id="open-partner" data-i18n="cta1">Diventa broker partner <span class="arr" aria-hidden="true">→</span></button>
         <a class="btn line" href="#come-funziona" data-i18n="cta2">Guarda come funziona</a>
       </div>
       <p class="status fade" data-i18n="status">In costruzione a Milano. Operativi dal 2027.</p>
     </div>
 
     <div class="emblem-stage fade">
-      <div class="emblem-card">
+      <div class="emblem-card" id="hero-card">
         <div class="lockup-vertical">
           <svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Monogramma NAIAMA Assicurazioni — La Conca Vista dall'Alto">
             <defs>
@@ -473,14 +489,17 @@ footer{background:var(--brand-dark);color:rgba(248,248,250,.65);padding:72px 0 4
         <li>
           <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
           <span class="flip"><span class="t" data-i18n="r1t">Ricopi i dati del cliente nel questionario di ogni compagnia.</span><span class="c" data-i18n="r1c">Ci mandi i documenti che hai già. I dati li estraiamo noi.</span></span>
+          <span class="delta-pill"><span class="d-t" data-i18n="d1t">~45 min / pratica</span><span class="d-c" data-i18n="d1c">90 sec · 1 upload</span></span>
         </li>
         <li>
           <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
           <span class="flip"><span class="t" data-i18n="r2t">Aspetti la quotazione senza sapere quando arriverà.</span><span class="c" data-i18n="r2c">Sai subito quando arriva la risposta. E arriva.</span></span>
+          <span class="delta-pill"><span class="d-t" data-i18n="d2t">7–14 giorni</span><span class="d-c" data-i18n="d2c">SLA garantito</span></span>
         </li>
         <li>
           <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
           <span class="flip"><span class="t" data-i18n="r3t">Rincorri l'assuntore tra mail e telefonate.</span><span class="c" data-i18n="r3c">Hai un underwriter dedicato. E ti chiama lui.</span></span>
+          <span class="delta-pill"><span class="d-t" data-i18n="d3t">Solleciti manuali</span><span class="d-c" data-i18n="d3c">Contatto diretto</span></span>
         </li>
       </ul>
     </div>
@@ -514,11 +533,10 @@ footer{background:var(--brand-dark);color:rgba(248,248,250,.65);padding:72px 0 4
   <div class="wrap">
     <p class="kicker rv" data-i18n="k2">Coperture</p>
     <h2 class="rv" data-i18n="c_h2">Sei linee. Un solo interlocutore.</h2>
-    <p class="intro rv" data-i18n="c_intro">Le aree in cui la tecnologia fa più differenza per i rischi delle imprese italiane.</p>
+    <p class="intro rv" data-i18n="c_intro">Le aree in cui la tecnologia fa più differenza per i rischi delle imprese italiane. Clicca su una linea per i dettagli.</p>
 
     <div class="cov-grid stagger">
-      <!-- Property & Cat -->
-      <article class="cov">
+      <article class="cov" tabindex="0" role="button" data-cov="property">
         <div class="art" aria-hidden="true">
           <svg viewBox="0 0 220 140">
             <g class="a-drift"><g fill="#fff"><ellipse cx="58" cy="30" rx="26" ry="13"/><ellipse cx="80" cy="24" rx="20" ry="15"/><ellipse cx="96" cy="32" rx="18" ry="11"/></g>
@@ -532,11 +550,14 @@ footer{background:var(--brand-dark);color:rgba(248,248,250,.65);padding:72px 0 4
             <g fill="#D62848"><rect x="50" y="98" width="10" height="8" rx="1.5"/><rect x="74" y="98" width="10" height="8" rx="1.5"/><rect x="98" y="98" width="10" height="8" rx="1.5"/></g>
           </svg>
         </div>
-        <div class="txt"><h3 data-i18n="c1t">Property e Catastrofali</h3><p data-i18n="c1d">Capannoni, macchinari, magazzino. E quando il meteo si mette di traverso, ci siamo anche lì.</p></div>
+        <div class="txt">
+          <h3 data-i18n="c1t">Property e Catastrofali</h3>
+          <p data-i18n="c1d">Capannoni, macchinari, magazzino. E quando il meteo si mette di traverso, ci siamo anche lì.</p>
+          <span class="cov-more" data-i18n="cov_more">Dettagli linea →</span>
+        </div>
       </article>
 
-      <!-- Cyber -->
-      <article class="cov">
+      <article class="cov" tabindex="0" role="button" data-cov="cyber">
         <div class="art" aria-hidden="true">
           <svg viewBox="0 0 220 140">
             <circle cx="110" cy="66" r="40" fill="none" stroke="#D62848" stroke-width="2" class="a-pulse"/>
@@ -551,11 +572,14 @@ footer{background:var(--brand-dark);color:rgba(248,248,250,.65);padding:72px 0 4
             <g fill="#FF708A"><rect x="76" y="84" width="14" height="3" rx="1.5"/><rect x="132" y="46" width="12" height="3" rx="1.5"/></g>
           </svg>
         </div>
-        <div class="txt"><h3 data-i18n="c2t">Cyber</h3><p data-i18n="c2d">Ransomware, data breach, sistemi fermi. Gestiamo l'incidente e i danni, tuoi e di terzi.</p></div>
+        <div class="txt">
+          <h3 data-i18n="c2t">Cyber</h3>
+          <p data-i18n="c2d">Ransomware, data breach, sistemi fermi. Gestiamo l'incidente e i danni, tuoi e di terzi.</p>
+          <span class="cov-more" data-i18n="cov_more">Dettagli linea →</span>
+        </div>
       </article>
 
-      <!-- RC Generale -->
-      <article class="cov">
+      <article class="cov" tabindex="0" role="button" data-cov="rc">
         <div class="art" aria-hidden="true">
           <svg viewBox="0 0 220 140">
             <rect x="20" y="124" width="180" height="4" rx="2" fill="#D5D5DE"/>
@@ -570,11 +594,14 @@ footer{background:var(--brand-dark);color:rgba(248,248,250,.65);padding:72px 0 4
             <path d="M121 76h22l-2-5a9 9 0 0 0-18 0z" fill="#F59E0B"/>
           </svg>
         </div>
-        <div class="txt"><h3 data-i18n="c3t">RC Generale</h3><p data-i18n="c3d">Un incidente in cantiere, un prodotto difettoso, un infortunio. Copriamo i danni a terzi e ai dipendenti.</p></div>
+        <div class="txt">
+          <h3 data-i18n="c3t">RC Generale</h3>
+          <p data-i18n="c3d">Un incidente in cantiere, un prodotto difettoso, un infortunio. Copriamo i danni a terzi e ai dipendenti.</p>
+          <span class="cov-more" data-i18n="cov_more">Dettagli linea →</span>
+        </div>
       </article>
 
-      <!-- D&O -->
-      <article class="cov">
+      <article class="cov" tabindex="0" role="button" data-cov="do">
         <div class="art" aria-hidden="true">
           <svg viewBox="0 0 260 130">
             <g fill="#141418"><circle cx="70" cy="44" r="10"/><path d="M56 86V66a14 14 0 0 1 28 0v20z"/>
@@ -587,11 +614,14 @@ footer{background:var(--brand-dark);color:rgba(248,248,250,.65);padding:72px 0 4
             <g class="a-bob" style="animation-delay:.8s"><rect x="96" y="72" width="30" height="12" rx="2" fill="#F8F8FA"/><path d="M101 77h14M101 80h9" stroke="#D5D5DE" stroke-width="1.6"/></g>
           </svg>
         </div>
-        <div class="txt"><h3 data-i18n="c4t">D&amp;O</h3><p data-i18n="c4d">Per chi siede in CdA: protegge il patrimonio personale di amministratori e manager quando una decisione viene contestata.</p></div>
+        <div class="txt">
+          <h3 data-i18n="c4t">D&amp;O</h3>
+          <p data-i18n="c4d">Per chi siede in CdA: protegge il patrimonio personale di amministratori e manager quando una decisione viene contestata.</p>
+          <span class="cov-more" data-i18n="cov_more">Dettagli linea →</span>
+        </div>
       </article>
 
-      <!-- Marine -->
-      <article class="cov">
+      <article class="cov" tabindex="0" role="button" data-cov="marine">
         <div class="art" aria-hidden="true">
           <svg viewBox="0 0 260 130">
             <circle cx="210" cy="30" r="14" fill="#F59E0B"/>
@@ -608,11 +638,14 @@ footer{background:var(--brand-dark);color:rgba(248,248,250,.65);padding:72px 0 4
             </g>
           </svg>
         </div>
-        <div class="txt"><h3 data-i18n="c5t">Marine</h3><p data-i18n="c5d">Merci in viaggio per mare, strada e aria. Dalla banchina di partenza al magazzino del cliente.</p></div>
+        <div class="txt">
+          <h3 data-i18n="c5t">Marine</h3>
+          <p data-i18n="c5d">Merci in viaggio per mare, strada e aria. Dalla banchina di partenza al magazzino del cliente.</p>
+          <span class="cov-more" data-i18n="cov_more">Dettagli linea →</span>
+        </div>
       </article>
 
-      <!-- Parametriche -->
-      <article class="cov">
+      <article class="cov" tabindex="0" role="button" data-cov="parametric">
         <div class="art" aria-hidden="true">
           <svg viewBox="0 0 220 140">
             <g class="a-drift"><g fill="#fff"><ellipse cx="150" cy="26" rx="22" ry="11"/><ellipse cx="168" cy="20" rx="16" ry="12"/><ellipse cx="182" cy="27" rx="14" ry="9"/></g>
@@ -626,7 +659,11 @@ footer{background:var(--brand-dark);color:rgba(248,248,250,.65);padding:72px 0 4
             <g class="a-bob"><circle cx="186" cy="92" r="14" fill="#141418"/><path d="M179 92l5 5 9-10" fill="none" stroke="#F8F8FA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
           </svg>
         </div>
-        <div class="txt"><h3 data-i18n="c6t">Parametriche</h3><p data-i18n="c6d">Pioggia, vento, grandine, caldo: se l'indice supera la soglia concordata, l'indennizzo parte. Senza perizia, in pochi giorni.</p></div>
+        <div class="txt">
+          <h3 data-i18n="c6t">Parametriche</h3>
+          <p data-i18n="c6d">Pioggia, vento, grandine, caldo: se l'indice supera la soglia concordata, l'indennizzo parte. Senza perizia, in pochi giorni.</p>
+          <span class="cov-more" data-i18n="cov_more">Dettagli linea →</span>
+        </div>
       </article>
     </div>
   </div>
@@ -659,19 +696,24 @@ footer{background:var(--brand-dark);color:rgba(248,248,250,.65);padding:72px 0 4
     </div>
 
     <div class="brief rv" id="brief" aria-label="Esempio di risk brief">
-      <div class="brief-top"><strong data-i18n="br_t">Risk brief</strong><span class="tag" data-i18n="br_tag">Esempio</span></div>
-      <p class="brief-sub" data-i18n="br_s">Azienda meccanica, 120 dipendenti, 2 stabilimenti in Lombardia</p>
+      <div class="brief-top"><strong data-i18n="br_t">Risk brief</strong><span class="tag" data-i18n="br_tag">Interattivo</span></div>
+      <div class="brief-tabs" role="tablist" aria-label="Scenari di esempio">
+        <button type="button" role="tab" aria-selected="true" data-sc="0" data-i18n="sc0">Meccanica · LO</button>
+        <button type="button" role="tab" aria-selected="false" data-sc="1" data-i18n="sc1">Logistica · ER</button>
+        <button type="button" role="tab" aria-selected="false" data-sc="2" data-i18n="sc2">Tech SaaS · MI</button>
+      </div>
+      <p class="brief-sub" id="br-sub">Azienda meccanica, 120 dipendenti, 2 stabilimenti in Lombardia</p>
       <div class="meters">
-        <div class="meter"><span data-i18n="m1">Alluvione</span><span class="bar"><i style="--w:72%"></i></span><b data-i18n="m1v">Alto</b></div>
-        <div class="meter"><span data-i18n="m2">Grandine</span><span class="bar"><i style="--w:58%"></i></span><b data-i18n="m2v">Medio</b></div>
-        <div class="meter"><span data-i18n="m3">Terremoto</span><span class="bar"><i style="--w:22%"></i></span><b data-i18n="m3v">Basso</b></div>
-        <div class="meter"><span data-i18n="m4">Cyber</span><span class="bar"><i style="--w:64%"></i></span><b data-i18n="m4v">Medio</b></div>
+        <div class="meter"><span data-i18n="m1">Alluvione</span><span class="bar"><i id="bar-0" style="--w:72%"></i></span><b id="val-0">Alto</b></div>
+        <div class="meter"><span data-i18n="m2">Grandine</span><span class="bar"><i id="bar-1" style="--w:58%"></i></span><b id="val-1">Medio</b></div>
+        <div class="meter"><span data-i18n="m3">Terremoto</span><span class="bar"><i id="bar-2" style="--w:22%"></i></span><b id="val-2">Basso</b></div>
+        <div class="meter"><span data-i18n="m4">Cyber</span><span class="bar"><i id="bar-3" style="--w:64%"></i></span><b id="val-3">Medio</b></div>
       </div>
       <div class="cards">
-        <div class="mini warn"><small data-i18n="x1s">Gap di copertura</small><p data-i18n="x1">Business interruption assente</p></div>
-        <div class="mini warn"><small data-i18n="x2s">Somme assicurate</small><p data-i18n="x2">Macchinari sotto il valore a nuovo</p></div>
-        <div class="mini ok"><small data-i18n="x3s">Premio</small><p data-i18n="x3">In linea con imprese simili</p></div>
-        <div class="mini ok"><small data-i18n="x4s">Rinnovo</small><p data-i18n="x4">Tra 74 giorni: proposta pronta</p></div>
+        <div class="mini warn"><small data-i18n="x1s">Gap di copertura</small><p id="c-0">Business interruption assente</p></div>
+        <div class="mini warn"><small data-i18n="x2s">Somme assicurate</small><p id="c-1">Macchinari sotto il valore a nuovo</p></div>
+        <div class="mini ok"><small data-i18n="x3s">Premio</small><p id="c-2">In linea con imprese simili</p></div>
+        <div class="mini ok"><small data-i18n="x4s">Rinnovo</small><p id="c-3">Tra 74 giorni: proposta pronta</p></div>
       </div>
       <p class="note" data-i18n="br_n">Dati di esempio, a scopo illustrativo.</p>
     </div>
@@ -696,7 +738,6 @@ footer{background:var(--brand-dark);color:rgba(248,248,250,.65);padding:72px 0 4
     <div class="careers-card rv">
       <div>
         <div class="careers-card-head" aria-hidden="true">
-          <!-- Official SVG Primary Surface (#D62848 bg -> #F8F8FA strokes) -->
           <svg viewBox="0 0 120 120" width="120" height="120">
             <path d="M 13 14.5 L 13 105.5" fill="none" stroke="#F8F8FA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M 107 14.5 L 107 105.5" fill="none" stroke="#F8F8FA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
@@ -707,7 +748,7 @@ footer{background:var(--brand-dark);color:rgba(248,248,250,.65);padding:72px 0 4
         <h2 data-i18n="j_h2">Costruisci con noi una MGA da zero.</h2>
         <p class="intro" data-i18n="j_p">Cerchiamo underwriter, operations e ingegneri AI che vogliono riscrivere il modo in cui si assicurano le imprese. A Milano.</p>
       </div>
-      <a class="btn dark" href="mailto:careers@naiama-assicurazioni.it?subject=Candidatura%20NAIAMA" data-i18n="j_cta">Candidati</a>
+      <a class="btn dark" href="mailto:careers@naiama-assicurazioni.it?subject=Candidatura%20NAIAMA" data-i18n="j_cta">Candidati <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -752,6 +793,74 @@ footer{background:var(--brand-dark);color:rgba(248,248,250,.65);padding:72px 0 4
   </div>
 </footer>
 
+<!-- Coverage Detail Modal -->
+<dialog class="modal" id="cov-modal" aria-labelledby="cm-title">
+  <div class="modal-head">
+    <div>
+      <p class="kicker" id="cm-kicker">Copertura</p>
+      <h3 id="cm-title"></h3>
+    </div>
+    <button type="button" class="modal-close" id="cm-close" aria-label="Chiudi">✕</button>
+  </div>
+  <div class="modal-body">
+    <p id="cm-desc" style="color:var(--brand-slate);font-size:15.5px"></p>
+    <ul class="modal-list" id="cm-bullets"></ul>
+    <div class="modal-meta">
+      <small id="cm-meta-lbl">Target &amp; Vantaggio NAIAMA</small>
+      <strong id="cm-meta-val"></strong>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn primary" id="cm-cta" data-i18n="cm_cta">Richiedi partnership su questa linea <span class="arr" aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Broker Partner Onboarding Modal -->
+<dialog class="modal" id="partner-modal" aria-labelledby="pm-title">
+  <div class="modal-head">
+    <div>
+      <p class="kicker" data-i18n="pm_kicker">Broker Onboarding</p>
+      <h3 id="pm-title" data-i18n="pm_title">Diventa broker partner</h3>
+    </div>
+    <button type="button" class="modal-close" id="pm-close" aria-label="Chiudi">✕</button>
+  </div>
+  <div class="modal-body">
+    <form class="form-grid" id="partner-form">
+      <div class="field">
+        <label for="f-name" data-i18n="f_name">Nome e Cognome</label>
+        <input id="f-name" name="name" type="text" required placeholder="Mario Rossi">
+      </div>
+      <div class="field">
+        <label for="f-org" data-i18n="f_org">Società di Brokeraggio / Codice RUI</label>
+        <input id="f-org" name="org" type="text" required placeholder="Rossi Broker S.r.l. · B000123456">
+      </div>
+      <div class="field">
+        <label for="f-email" data-i18n="f_email">Email aziendale</label>
+        <input id="f-email" name="email" type="email" required placeholder="m.rossi@broker.it">
+      </div>
+      <div class="field">
+        <label for="f-line" data-i18n="f_line">Linea principale di interesse</label>
+        <select id="f-line" name="line">
+          <option value="Property & Catastrofali">Property &amp; Catastrofali</option>
+          <option value="Cyber">Cyber</option>
+          <option value="RC Generale">RC Generale</option>
+          <option value="D&O">D&amp;O</option>
+          <option value="Marine">Marine</option>
+          <option value="Parametriche">Parametriche</option>
+        </select>
+      </div>
+      <div class="modal-foot">
+        <a class="btn line" style="color:var(--brand-dark);border-color:var(--brand-line)" href="mailto:broker@naiama-assicurazioni.it?subject=Broker%20partner%20NAIAMA" data-i18n="pm_mail">Scrivi via email</a>
+        <button type="submit" class="btn primary" data-i18n="pm_send">Invia richiesta <span class="arr" aria-hidden="true">→</span></button>
+      </div>
+    </form>
+    <div class="form-ok" id="partner-ok" hidden>
+      <strong data-i18n="ok_t">Richiesta registrata</strong>
+      <p id="ok-msg"></p>
+    </div>
+  </div>
+</dialog>
+
 <script>
 document.documentElement.classList.add('js');
 
@@ -761,7 +870,7 @@ const EN = {
   eyebrow:"Agentic MGA · Milan",
   h1:'<span class="ln"><span>Commercial</span></span><span class="ln"><span>insurance at the speed</span></span><span class="ln"><span>of software.</span></span>',
   lede:"NAIAMA Assicurazioni is a broker-first MGA for commercial risks in Italy. Our AI agents read, analyse and price. Our underwriters decide. You close faster.",
-  cta1:"Become a broker partner", cta2:"See how it works",
+  cta1:'Become a broker partner <span class="arr" aria-hidden="true">→</span>', cta2:"See how it works",
   status:"Being built in Milan. Live from 2027.",
   em_l:"Commercial Lines · Italy", em_r:"6 Lines · Certain SLA",
   k1:"For brokers", b_h2:"Built for brokers.",
@@ -770,18 +879,22 @@ const EN = {
   r1t:"You re-key client data into every carrier's questionnaire.", r1c:"Send us the documents you already have. We extract the data.",
   r2t:"You wait for a quote with no idea when it'll land.", r2c:"You know upfront when the answer is due. And it lands.",
   r3t:"You chase the underwriter across emails and calls.", r3c:"You get a dedicated underwriter. Who calls you.",
+  d1t:"~45 min / file", d1c:"90 sec · 1 upload",
+  d2t:"7–14 days", d2c:"Committed SLA",
+  d3t:"Manual chasers", d3c:"Direct line",
   b1t:"One upload, no duplicates", b1d:"Questionnaire, expiring policy, surveys: upload it all at once, in whatever format you have.",
   b2t:"Committed turnaround", b2d:"Every submission comes with a response date. No chasers, no black holes.",
   b3t:"Talk to the decision-maker", b3d:"Every quote has an underwriter behind it, with a name and a direct line.",
   b4t:"Everything at a glance", b4d:"The broker portal shows every submission in real time: status, documents, deadlines, renewals.",
   k2:"Coverage", c_h2:"Six lines. One counterpart.",
-  c_intro:"The areas where technology makes the biggest difference for Italian businesses.",
+  c_intro:"The areas where technology makes the biggest difference for Italian businesses. Click a line for details.",
   c1t:"Property & Catastrophe", c1d:"Plants, machinery, stock. And when the weather turns, we've got that too.",
   c2t:"Cyber", c2d:"Ransomware, data breaches, systems down. We handle the incident and the losses, first and third party.",
   c3t:"General Liability", c3d:"An accident on site, a faulty product, an injury. We cover damage to third parties and employees.",
   c4t:"D&amp;O", c4d:"For the boardroom: protects directors' and officers' personal assets when a decision is challenged.",
   c5t:"Marine Cargo", c5d:"Goods in transit by sea, road and air. From the departure quay to the customer's warehouse.",
   c6t:"Parametric", c6d:"Rain, wind, hail, heat: when the index crosses the agreed threshold, the payout is triggered. No loss adjuster, within days.",
+  cov_more:"Line details →",
   k4:"Intelligence", i_h2:"Not just capacity. Risk intelligence.",
   i_intro:"The engine we underwrite with goes into your hands too. You walk into the client meeting already knowing where they're exposed and what their risk is worth.",
   p1t:"Agentic underwriting",
@@ -792,10 +905,10 @@ const EN = {
   p2a:"A risk brief for every client, ready for the meeting with your own logo.",
   p2b:"Coverage gaps and underinsurance flagged before they turn into an uncovered loss.",
   p2c:"Premium benchmarks and renewal alerts across your portfolio.",
-  br_t:"Risk brief", br_tag:"Sample", br_s:"Machinery manufacturer, 120 staff, 2 plants in Lombardy",
-  m1:"Flood", m1v:"High", m2:"Hail", m2v:"Medium", m3:"Earthquake", m3v:"Low", m4:"Cyber", m4v:"Medium",
-  x1s:"Coverage gap", x1:"No business interruption", x2s:"Sums insured", x2:"Machinery below replacement value",
-  x3s:"Premium", x3:"In line with similar businesses", x4s:"Renewal", x4:"In 74 days: proposal ready",
+  br_t:"Risk brief", br_tag:"Interactive",
+  sc0:"Manufacturing · LO", sc1:"Logistics · ER", sc2:"Tech SaaS · MI",
+  m1:"Flood", m2:"Hail", m3:"Earthquake", m4:"Cyber",
+  x1s:"Coverage gap", x2s:"Sums insured", x3s:"Premium", x4s:"Renewal",
   br_n:"Sample data, for illustration only.",
   k3:"How it works", p_h2:"From submission to quote, frictionless.",
   s1t:"Upload", s1d:"Send the client file as it is. No forms to fill in.",
@@ -803,9 +916,14 @@ const EN = {
   s3t:"The underwriter signs off", s3d:"A person on our team reviews and decides. Every time. Regulation requires it, and we like it that way.",
   j_h2:"Build an MGA from scratch with us.",
   j_p:"We're looking for underwriters, operations people and AI engineers who want to rewrite how businesses get insured. In Milan.",
-  j_cta:"Apply",
+  j_cta:'Apply <span class="arr" aria-hidden="true">→</span>',
   f_city:"Milan", f_b:"Brokers and partners", f_c:"Careers",
-  legal:"NAIAMA Assicurazioni is a project in formation and does not currently carry out insurance distribution. Nothing on this site constitutes an offer of insurance products. © 2026 NAIAMA Assicurazioni."
+  legal:"NAIAMA Assicurazioni is a project in formation and does not currently carry out insurance distribution. Nothing on this site constitutes an offer of insurance products. © 2026 NAIAMA Assicurazioni.",
+  cm_cta:'Request partnership on this line <span class="arr" aria-hidden="true">→</span>',
+  pm_kicker:"Broker Onboarding", pm_title:"Become a broker partner",
+  f_name:"Full name", f_org:"Brokerage firm / RUI ID", f_email:"Work email", f_line:"Primary line of interest",
+  pm_mail:"Write via email", pm_send:'Submit request <span class="arr" aria-hidden="true">→</span>',
+  ok_t:"Request received"
 };
 const META = {
   it:{title:"NAIAMA Assicurazioni | L'assicurazione d'impresa, alla velocità del software"},
@@ -814,7 +932,116 @@ const META = {
 const IT = {};
 document.querySelectorAll('[data-i18n]').forEach(el=>{IT[el.dataset.i18n]=el.innerHTML});
 
+/* ---- Interactive Risk Brief Scenarios ---- */
+const SCENARIOS = {
+  it:[
+    {sub:"Azienda meccanica, 120 dipendenti, 2 stabilimenti in Lombardia",w:[72,58,22,64],v:["Alto","Medio","Basso","Medio"],c:["Business interruption assente","Macchinari sotto il valore a nuovo","In linea con imprese simili","Tra 74 giorni: proposta pronta"]},
+    {sub:"Operatore logistico, 85 dipendenti, 3 hub in Emilia-Romagna",w:[84,70,62,48],v:["Critico","Alto","Medio","Medio"],c:["Merci di terzi sotto-assicurate","Scoperto alluvione non adeguato","18% sopra benchmark di settore","Tra 41 giorni: analisi pronta"]},
+    {sub:"Software house B2B, 45 dipendenti, sede a Milano",w:[18,24,20,88],v:["Basso","Basso","Basso","Critico"],c:["Estorsione cyber esclusa","Massimale D&O fermo al 2021","Scontabile con MFA attiva","Tra 29 giorni: rinnovo prioritario"]}
+  ],
+  en:[
+    {sub:"Machinery manufacturer, 120 staff, 2 plants in Lombardy",w:[72,58,22,64],v:["High","Medium","Low","Medium"],c:["No business interruption","Machinery below replacement value","In line with similar businesses","In 74 days: proposal ready"]},
+    {sub:"Logistics operator, 85 staff, 3 hubs in Emilia-Romagna",w:[84,70,62,48],v:["Critical","High","Medium","Medium"],c:["Third-party goods underinsured","Flood deductible misaligned","18% above sector benchmark","In 41 days: review ready"]},
+    {sub:"B2B SaaS company, 45 staff, Milan HQ",w:[18,24,20,88],v:["Low","Low","Low","Critical"],c:["Cyber extortion excluded","D&O limit unchanged since 2021","Discount eligible with active MFA","In 29 days: priority renewal"]}
+  ]
+};
+let curLang = 'it', curScenario = 0;
+
+function renderScenario(idx){
+  curScenario = idx;
+  const sc = SCENARIOS[curLang][idx];
+  document.getElementById('br-sub').textContent = sc.sub;
+  sc.w.forEach((pct,i)=>{
+    document.getElementById('bar-'+i).style.setProperty('--w', pct+'%');
+    document.getElementById('val-'+i).textContent = sc.v[i];
+  });
+  sc.c.forEach((txt,i)=>{ document.getElementById('c-'+i).textContent = txt; });
+  document.querySelectorAll('.brief-tabs button').forEach((b,i)=>b.setAttribute('aria-selected', i===idx));
+}
+document.querySelectorAll('.brief-tabs button').forEach(b=>b.addEventListener('click',()=>renderScenario(Number(b.dataset.sc))));
+
+/* ---- Interactive Coverage Details Modal ---- */
+const COV_DATA = {
+  property:{
+    it:{k:"Linea 01 · Property & Catastrofali",t:"Property e Catastrofali",d:"Protezione completa per fabbricati industriali, macchinari, merci e interruzione di esercizio, con modellazione geospaziale puntuale su alluvione, terremoto e grandine.",b:["Danni diretti All Risks su stabilimenti e impianti","Catastrofali naturali conformi alla normativa italiana","Business Interruption e spese extra di ripristino"],m:"Underwriting geospaziale per singola coordinata GPS"},
+    en:{k:"Line 01 · Property & Catastrophe",t:"Property & Catastrophe",d:"Comprehensive protection for industrial plants, machinery, stock, and business interruption with location-level flood, quake, and hail modeling.",b:["All Risks direct damage on plants and equipment","Natural catastrophe cover compliant with Italian law","Business Interruption & extra recovery expenses"],m:"GPS-level geospatial catastrophe underwriting"}
+  },
+  cyber:{
+    it:{k:"Linea 02 · Cyber",t:"Cyber & Incident Response",d:"Copertura attiva per ransomware, data breach, estorsione digitale e fermo operativo, con team forense e legale disponibile H24.",b:["Gestione incidente H24, forense IT e negoziazione","Danni da fermo sistemi e perdita di profitto","Responsabilità civile verso terzi e sanzioni privacy"],m:"Analisi esterna della superficie d'attacco in 60 secondi"},
+    en:{k:"Line 02 · Cyber",t:"Cyber & Incident Response",d:"Active protection against ransomware, data breaches, digital extortion, and operational downtime with 24/7 forensic and legal response.",b:["24/7 incident response, IT forensics & negotiation","System downtime & loss of profit","Third-party liability & privacy regulatory defense"],m:"External attack-surface scan in 60 seconds"}
+  },
+  rc:{
+    it:{k:"Linea 03 · Responsabilità Civile",t:"RC Generale & Prodotto",d:"Tutela per danni involontari a terzi e prestatori di lavoro (RCT/RCO) e responsabilità civile prodotti per manifattura, cantieri e servizi.",b:["RCT/RCO per cantieri, stabilimenti e attività esterne","RC Prodotto e ritiro dal mercato","Danni patrimoniali puri e tutela legale"],m:"Estrazione automatica capitolati e clausole da contratti"},
+    en:{k:"Line 03 · General Liability",t:"General & Product Liability",d:"Protection for third-party bodily injury and property damage, employer's liability, and product liability across manufacturing and sites.",b:["Public & employer's liability on-site and off-site","Product liability & recall extensions","Pure financial loss & legal defense"],m:"Automated contract & tender clause extraction"}
+  },
+  do:{
+    it:{k:"Linea 04 · Governance",t:"D&O — Directors & Officers",d:"Protegge il patrimonio personale di amministratori, sindaci e dirigenti di PMI e mid-market contro azioni di responsabilità e indagini.",b:["Spese legali anticipate fin dal primo atto","Azioni sociali, dei creditori e di terzi","Estensione a società controllate e nuovi amministratori"],m:"Analisi automatica di bilancio e governance in 2 minuti"},
+    en:{k:"Line 04 · Governance",t:"D&O — Directors & Officers",d:"Protects the personal assets of directors, statutory auditors, and officers against management liability claims and investigations.",b:["Advancement of defense costs from day one","Shareholder, creditor & third-party claims","Automatic subsidiary & new director extensions"],m:"Automated financial & governance review in 2 minutes"}
+  },
+  marine:{
+    it:{k:"Linea 05 · Trasporti",t:"Marine Cargo & Merci",d:"Copertura All Risks per merci trasportate via mare, strada, ferrovia e aria, con gestione snella dei certificati di trasporto.",b:["Polizze a viaggio singolo o abbonamento annuale","Clausole Institute Cargo Clauses (A) All Risks","Copertura giacenze intermedie e magazzini"],m:"Emissione certificati istantanea dal portale broker"},
+    en:{k:"Line 05 · Transit",t:"Marine Cargo",d:"All Risks transit protection for goods moving by sea, road, rail, and air, with streamlined certificate issuance.",b:["Single-shipment or annual open-cover policies","Institute Cargo Clauses (A) All Risks","Intermediate storage & warehouse extensions"],m:"Instant shipment certificates from the broker portal"}
+  },
+  parametric:{
+    it:{k:"Linea 06 · Parametriche",t:"Coperture Parametriche",d:"Indennizzi automatici attivati da indici meteo certificati (pioggia, vento, grandine, ondate di calore) senza necessità di perizia.",b:["Soglie oggettive su dati satellitari e stazioni meteo","Liquidazione automatica entro pochi giorni dall'evento","Ideale per cantieri, agricoltura, eventi ed energia"],m:"Zero perizia · Payout automatico al superamento soglia"},
+    en:{k:"Line 06 · Parametric",t:"Parametric Covers",d:"Automatic payouts triggered by certified weather indices (rain, wind, hail, heatwaves) with zero loss-adjustment friction.",b:["Objective triggers from satellite & weather stations","Automated settlement within days of the event","Built for construction, agri, events & energy"],m:"Zero loss adjuster · Automated threshold payout"}
+  }
+};
+
+const covModal = document.getElementById('cov-modal');
+let activeCovKey = 'property';
+function openCov(key){
+  activeCovKey = key;
+  const d = COV_DATA[key][curLang];
+  document.getElementById('cm-kicker').textContent = d.k;
+  document.getElementById('cm-title').textContent = d.t;
+  document.getElementById('cm-desc').textContent = d.d;
+  document.getElementById('cm-bullets').innerHTML = d.b.map(x=>`<li>${x}</li>`).join('');
+  document.getElementById('cm-meta-lbl').textContent = curLang==='en' ? 'NAIAMA Edge' : 'Vantaggio NAIAMA';
+  document.getElementById('cm-meta-val').textContent = d.m;
+  covModal.showModal();
+}
+document.querySelectorAll('.cov').forEach(card=>{
+  card.addEventListener('click',()=>openCov(card.dataset.cov));
+  card.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openCov(card.dataset.cov); } });
+});
+document.getElementById('cm-close').addEventListener('click',()=>covModal.close());
+covModal.addEventListener('click',e=>{ if(e.target===covModal) covModal.close(); });
+document.getElementById('cm-cta').addEventListener('click',()=>{
+  covModal.close();
+  const sel = document.getElementById('f-line');
+  const map = {property:'Property & Catastrofali',cyber:'Cyber',rc:'RC Generale',do:'D&O',marine:'Marine',parametric:'Parametriche'};
+  if(map[activeCovKey]) sel.value = map[activeCovKey];
+  openPartnerModal();
+});
+
+/* ---- Broker Partner Onboarding Modal ---- */
+const partnerModal = document.getElementById('partner-modal');
+const partnerForm = document.getElementById('partner-form');
+const partnerOk = document.getElementById('partner-ok');
+function openPartnerModal(){
+  partnerForm.hidden = false;
+  partnerOk.hidden = true;
+  partnerModal.showModal();
+}
+document.getElementById('open-partner').addEventListener('click', openPartnerModal);
+document.getElementById('pm-close').addEventListener('click', ()=>partnerModal.close());
+partnerModal.addEventListener('click', e=>{ if(e.target===partnerModal) partnerModal.close(); });
+partnerForm.addEventListener('submit', e=>{
+  e.preventDefault();
+  const fd = new FormData(partnerForm);
+  const name = fd.get('name');
+  const line = fd.get('line');
+  partnerForm.hidden = true;
+  partnerOk.hidden = false;
+  document.getElementById('ok-msg').textContent = curLang==='en'
+    ? `Thanks ${name}. Our Milan broker team will reach out shortly regarding ${line}.`
+    : `Grazie ${name}. Il nostro team broker di Milano ti contatterà a breve per la linea ${line}.`;
+});
+
+/* ---- Language Switcher ---- */
 function setLang(l){
+  curLang = l;
   const dict = l==='en'?EN:IT;
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const v = dict[el.dataset.i18n]; if(v!==undefined) el.innerHTML=v;
@@ -825,16 +1052,41 @@ function setLang(l){
   try{localStorage.setItem('naiama-lang',l)}catch(e){}
   const u=new URL(location.href); if(l==='en')u.searchParams.set('lang','en'); else u.searchParams.delete('lang');
   try{history.replaceState(null,'',u)}catch(e){}
+  renderScenario(curScenario);
   placeKnob();
 }
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
 
-/* ---- header on scroll ---- */
+/* ---- Header Scroll + Progress Bar + Scroll Spy ---- */
 const hdr=document.getElementById('hdr');
-const onScroll=()=>hdr.classList.toggle('scrolled',scrollY>40);
+const bar=document.getElementById('scroll-bar');
+const navLinks=[...document.querySelectorAll('.nav a[data-sec]')];
+const secs=navLinks.map(a=>document.getElementById(a.dataset.sec)).filter(Boolean);
+
+function onScroll(){
+  const y = scrollY;
+  hdr.classList.toggle('scrolled', y>40);
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.width = max>0 ? Math.min(100, (y/max)*100)+'%' : '0%';
+  let cur = '';
+  for(const s of secs){ if(y + 180 >= s.offsetTop) cur = s.id; }
+  navLinks.forEach(a=>a.setAttribute('aria-current', a.dataset.sec===cur ? 'true' : 'false'));
+}
 addEventListener('scroll',onScroll,{passive:true}); onScroll();
 
-/* ---- today vs naiama switch ---- */
+/* ---- Hero Card Subtle Pointer Spotlight ---- */
+const heroCard = document.getElementById('hero-card');
+if(heroCard && matchMedia('(hover:hover)').matches){
+  heroCard.addEventListener('pointermove', e=>{
+    const r = heroCard.getBoundingClientRect();
+    const x = ((e.clientX - r.left)/r.width)*100;
+    const y = ((e.clientY - r.top)/r.height)*100;
+    heroCard.style.setProperty('--mx', x.toFixed(1)+'%');
+    heroCard.style.setProperty('--my', y.toFixed(1)+'%');
+  });
+}
+
+/* ---- Today vs NAIAMA Switch ---- */
 const cmp=document.getElementById('compare');
 const knob=cmp.querySelector('.knob');
 function placeKnob(){
@@ -851,7 +1103,7 @@ let userTouched=false;
 addEventListener('resize',placeKnob);
 document.fonts && document.fonts.ready.then(placeKnob);
 
-/* ---- reveal on scroll ---- */
+/* ---- Reveal on Scroll ---- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{
   if(e.isIntersecting){
     e.target.classList.add('in'); io.unobserve(e.target);
@@ -862,7 +1114,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
 }),{threshold:.2,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.rv,.stagger,#steps,#brief').forEach(el=>io.observe(el));
 
-/* ---- initial language ---- */
+/* ---- Initial Language ---- */
 let start='it';
 const q=new URLSearchParams(location.search).get('lang');
 if(q==='en'||location.hash==='#en') start='en';
