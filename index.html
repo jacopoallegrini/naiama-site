@@ -131,8 +131,17 @@ h1 .ln>span{display:block}
 .emblem-stage{width:100%;max-width:420px;justify-self:end;position:relative}
 .emblem-card{position:relative;border-radius:32px;background:linear-gradient(155deg,rgba(248,248,250,.045),rgba(248,248,250,.015));border:1px solid rgba(248,248,250,.10);padding:48px 36px 32px;box-shadow:0 40px 80px -36px rgba(0,0,0,.7);backdrop-filter:blur(10px);text-align:center}
 .lockup-vertical{display:flex;flex-direction:column;align-items:center;gap:26px}
-.lockup-vertical svg{width:120px;height:120px;animation:float 7s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-6px)}}
+.lockup-vertical svg{width:128px;height:128px}
+.chiusa-top{transform-box:fill-box;transform-origin:center;animation:chiusa-top 4.8s cubic-bezier(.45,0,.55,1) infinite}
+.chiusa-bot{transform-box:fill-box;transform-origin:center;animation:chiusa-bot 4.8s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes chiusa-top{
+  0%,100%{transform:translateY(0) scaleX(1)}
+  50%{transform:translateY(4px) scaleX(.95)}
+}
+@keyframes chiusa-bot{
+  0%,100%{transform:translateY(0) scaleX(1)}
+  50%{transform:translateY(-4px) scaleX(1.04)}
+}
 .lockup-vertical .v-wordmark{
   font-family:var(--brand-font-wordmark);
   font-weight:var(--brand-weight-wordmark);
@@ -422,13 +431,17 @@ footer{background:var(--brand-dark);color:rgba(248,248,250,.65);padding:72px 0 4
           <svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Monogramma NAIAMA Assicurazioni — La Conca Vista dall'Alto">
             <defs>
               <linearGradient id="hero-bg" gradientUnits="userSpaceOnUse" x1="60" y1="14" x2="60" y2="106">
-                <stop offset="0%" stop-color="#D62848"/><stop offset="8%" stop-color="#D62848"/><stop offset="100%" stop-color="#F8F8FA"/>
+                <stop offset="0%" stop-color="#D62848"/>
+                <stop offset="8%" stop-color="#D62848">
+                  <animate attributeName="offset" values="8%;64%;8%" dur="4.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>
+                </stop>
+                <stop offset="100%" stop-color="#F8F8FA"/>
               </linearGradient>
             </defs>
             <path d="M 13 14.5 L 13 105.5" fill="none" stroke="url(#hero-bg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M 107 14.5 L 107 105.5" fill="none" stroke="url(#hero-bg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M 34 18.5 L 60 50.5 L 86 18.5" fill="none" stroke="url(#hero-bg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M 34 69.5 L 60 101.5 L 86 69.5" fill="none" stroke="url(#hero-bg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="chiusa-top" d="M 34 18.5 L 60 50.5 L 86 18.5" fill="none" stroke="url(#hero-bg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="chiusa-bot" d="M 34 69.5 L 60 101.5 L 86 69.5" fill="none" stroke="url(#hero-bg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <div>
             <div class="v-wordmark">NAIAMA</div>
@@ -687,8 +700,8 @@ footer{background:var(--brand-dark);color:rgba(248,248,250,.65);padding:72px 0 4
           <svg viewBox="0 0 120 120" width="120" height="120">
             <path d="M 13 14.5 L 13 105.5" fill="none" stroke="#F8F8FA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M 107 14.5 L 107 105.5" fill="none" stroke="#F8F8FA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M 34 18.5 L 60 50.5 L 86 18.5" fill="none" stroke="#F8F8FA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M 34 69.5 L 60 101.5 L 86 69.5" fill="none" stroke="#F8F8FA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="chiusa-top" d="M 34 18.5 L 60 50.5 L 86 18.5" fill="none" stroke="#F8F8FA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="chiusa-bot" d="M 34 69.5 L 60 101.5 L 86 69.5" fill="none" stroke="#F8F8FA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
         <h2 data-i18n="j_h2">Costruisci con noi una MGA da zero.</h2>
