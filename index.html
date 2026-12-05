@@ -430,12 +430,12 @@ footer{background:var(--brand-dark);color:rgba(248,248,250,.65);padding:72px 0 4
         <div class="lockup-vertical">
           <svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Monogramma NAIAMA Assicurazioni — La Conca Vista dall'Alto">
             <defs>
-              <linearGradient id="hero-bg" gradientUnits="userSpaceOnUse" x1="60" y1="14" x2="60" y2="106">
+              <linearGradient id="hero-bg" gradientUnits="userSpaceOnUse" x1="60" y1="-60" x2="60" y2="180">
                 <stop offset="0%" stop-color="#D62848"/>
-                <stop offset="8%" stop-color="#D62848">
-                  <animate attributeName="offset" values="8%;64%;8%" dur="4.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>
-                </stop>
+                <stop offset="35%" stop-color="#F8F8FA"/>
+                <stop offset="70%" stop-color="#D62848"/>
                 <stop offset="100%" stop-color="#F8F8FA"/>
+                <animateTransform attributeName="gradientTransform" type="translate" values="0 -56; 0 56; 0 -56" dur="4.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>
               </linearGradient>
             </defs>
             <path d="M 13 14.5 L 13 105.5" fill="none" stroke="url(#hero-bg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
